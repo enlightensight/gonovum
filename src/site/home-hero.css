@@ -1,0 +1,418 @@
+/* Home hero: light editorial layout with photo collage (Dec 2026). Markup in home-hero.jsx. */
+
+.hv-a {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(32px, 5vw, 72px) 0 clamp(28px, 3vw, 40px);
+}
+.hv-a figure {
+  margin: 0;
+}
+
+/* soft circles in the logo colours behind the collage */
+.hv-a-dots i {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+}
+.hv-a-dots i:nth-child(1) {
+  top: 4%;
+  right: -8vw;
+  width: 40vw;
+  aspect-ratio: 1;
+  background: var(--blue);
+  opacity: 0.14;
+}
+.hv-a-dots i:nth-child(2) {
+  top: 8%;
+  right: 30vw;
+  width: 9vw;
+  aspect-ratio: 1;
+  background: var(--sun);
+  opacity: 0.5;
+}
+.hv-a-dots i:nth-child(3) {
+  bottom: -12vw;
+  right: 18vw;
+  width: 22vw;
+  aspect-ratio: 1;
+  background: var(--night);
+  opacity: 0.07;
+}
+
+/* layout */
+.hv-a-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+.hv-a .title.is-xl {
+  font-size: clamp(44px, 5.4vw, 80px);
+  color: var(--ink);
+}
+.hv-a .lead {
+  max-width: 52ch;
+}
+.hv-actions {
+  margin-top: 6px;
+}
+@media (min-width: 901px) {
+  .hv-a .hv-actions .btn {
+    padding: 0 20px;
+  }
+}
+
+/* three figures */
+.hv-a-stats {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 14px clamp(24px, 3vw, 44px);
+  margin: 34px 0 0;
+  padding: 22px 0 0;
+  border-top: 1px solid var(--line);
+}
+.hv-a-stats b {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(30px, 2.8vw, 40px);
+  line-height: 1;
+  color: var(--ink);
+}
+.hv-a-stat-label {
+  display: block;
+  margin-top: 4px;
+  font: 500 11px/1.4 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+/* collage */
+.hv-a-collage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  grid-template-rows: 1.1fr 0.9fr;
+  gap: 14px;
+  height: clamp(440px, 44vw, 640px);
+}
+.hv-a-collage figure {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 30px 60px -40px rgba(28, 38, 54, 0.6);
+}
+.hv-a-collage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hv-a-main {
+  grid-row: 1 / 3;
+  border-radius: 30px;
+}
+.hv-a-main img {
+  object-position: 40% 30%;
+}
+.hv-a-side {
+  border-radius: 24px;
+}
+.hv-a-side.is-top {
+  border-top-right-radius: 120px;
+}
+.hv-a-chip {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  left: 16px;
+}
+.hv-a-chip a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 14px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 0 1px var(--line), 0 12px 30px -18px rgba(28, 38, 54, 0.5);
+  color: var(--ink);
+  font: 500 12.5px/1 var(--mono);
+  text-decoration: none;
+}
+.hv-a-ticket {
+  position: absolute;
+  z-index: 2;
+  left: clamp(-48px, -3vw, -16px);
+  bottom: 28px;
+  width: min(410px, 82%);
+}
+
+/* study card */
+.hv-ticket {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px 14px 14px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px rgba(28, 38, 54, 0.06), 0 30px 60px -28px rgba(28, 38, 54, 0.55);
+}
+.hv-ticket-ico {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--sun-soft);
+  color: #7a5c00;
+}
+.hv-ticket b {
+  display: block;
+  font-size: 14px;
+}
+.hv-ticket-text {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--mute);
+}
+.hv-ticket strong {
+  margin-left: auto;
+  padding-left: 6px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1;
+  color: var(--deep);
+}
+
+/* bottom row: volunteer photos + reassurance */
+.hv-a-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  margin-top: clamp(28px, 3.4vw, 48px);
+}
+.hv-people {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.hv-people p {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--mute);
+}
+.hv-a-safe {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--mute);
+}
+.hv-a-safe svg {
+  flex: none;
+  color: var(--teal);
+}
+
+/* ================================================================ tablet */
+@media (max-width: 900px) {
+  .hv-a-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* text, then photos, then figures */
+  .hv-a-left {
+    display: contents;
+  }
+  .hv-a-copy {
+    order: 1;
+  }
+  .hv-a-collage {
+    order: 2;
+    height: clamp(340px, 66vw, 520px);
+    margin-bottom: 34px; /* room for the study card that hangs off the bottom edge */
+  }
+  .hv-a-stats {
+    order: 3;
+    margin-top: 0;
+  }
+  .hv-a-ticket {
+    left: 16px;
+    right: 16px;
+    bottom: -34px;
+    width: auto;
+    max-width: 460px;
+  }
+  .hv-a-dots i:nth-child(1) {
+    top: 34%;
+    right: -30vw;
+    width: 90vw;
+  }
+  .hv-a-dots i:nth-child(2) {
+    top: auto;
+    bottom: 30%;
+    right: -5vw;
+    width: 20vw;
+  }
+}
+
+/* ================================================================ phone */
+@media (max-width: 600px) {
+  .hv-a {
+    padding-top: 22px;
+  }
+  .hv-a-grid {
+    gap: 26px;
+  }
+  .hv-a .kicker {
+    align-items: flex-start;
+    gap: 9px;
+    margin-bottom: 12px;
+    font-size: 10.5px;
+    line-height: 1.5;
+    letter-spacing: 0.07em;
+  }
+  .hv-a .kicker::before {
+    flex: none;
+    margin-top: 4px;
+  }
+  .hv-a .title.is-xl {
+    font-size: clamp(38px, 11.4vw, 48px);
+    line-height: 1;
+    margin-bottom: 14px;
+  }
+  .hv-a .lead {
+    font-size: 15.5px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .hv-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .hv-actions .btn {
+    width: 100%;
+    height: 52px;
+  }
+
+  .hv-a-collage {
+    grid-template-columns: 1.25fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 10px;
+    height: clamp(300px, 88vw, 380px);
+    margin-bottom: 40px;
+  }
+  .hv-a-main {
+    border-radius: 22px;
+  }
+  .hv-a-side {
+    border-radius: 18px;
+  }
+  .hv-a-side.is-top {
+    border-top-right-radius: 64px;
+  }
+  .hv-a-chip {
+    top: 10px;
+    left: 10px;
+  }
+  .hv-a-chip a {
+    padding: 7px 11px;
+    font-size: 11px;
+  }
+  .hv-a-ticket {
+    left: 10px;
+    right: 10px;
+    bottom: -40px;
+  }
+  .hv-ticket {
+    gap: 12px;
+    padding: 12px 14px 12px 12px;
+    border-radius: 16px;
+  }
+  .hv-ticket-ico {
+    width: 38px;
+    height: 38px;
+  }
+  .hv-ticket b {
+    font-size: 13.5px;
+  }
+  .hv-ticket-text {
+    font-size: 12px;
+  }
+  .hv-ticket strong {
+    font-size: 26px;
+  }
+
+  /* figures as one tidy card */
+  .hv-a-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    padding: 16px 0;
+    border: 0;
+    border-radius: 18px;
+    background: var(--card);
+    box-shadow: 0 0 0 1px var(--line);
+    text-align: center;
+  }
+  .hv-a-stats li + li {
+    border-left: 1px solid var(--line);
+  }
+  .hv-a-stats b {
+    font-size: 28px;
+  }
+  .hv-a-stat-label {
+    padding: 0 4px;
+    font-size: 9.5px;
+    letter-spacing: 0.06em;
+  }
+
+  .hv-a-foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-top: 22px;
+  }
+  .hv-people p {
+    font-size: 13px;
+  }
+  .hv-a .avatar-stack > * {
+    width: 38px;
+    height: 38px;
+    margin-left: -10px;
+  }
+  .hv-a .avatar-stack > :first-child {
+    margin-left: 0;
+  }
+  .hv-a-safe {
+    font-size: 13px;
+    align-items: flex-start;
+  }
+  .hv-a-dots i:nth-child(3) {
+    display: none;
+  }
+}
+
+/* small phones */
+@media (max-width: 380px) {
+  .hv-actions .btn {
+    padding: 0 14px;
+    font-size: 14.5px;
+  }
+  .hv-ticket-ico {
+    display: none;
+  }
+  .hv-ticket {
+    padding-left: 16px;
+  }
+}

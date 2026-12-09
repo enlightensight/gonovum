@@ -1,0 +1,513 @@
+/* Study detail page (photo banner, icon fact tiles, date tiles, visit timeline, clinic card)
+   and the shared sign-up form card used on every page (Dec 2026). */
+
+/* ================================================================ form card (same on every page)
+   Same look as the home page registration form: large radius, soft shadow, gradient strip on top. */
+.card.form {
+  position: relative; /* anchors the gradient strip so the rounded corners clip it */
+  overflow: hidden;
+  padding: clamp(24px, 3vw, 40px);
+  border-radius: clamp(20px, 2.2vw, 28px);
+  box-shadow: 0 0 0 1px var(--line), 0 40px 80px -48px rgba(28, 38, 54, 0.55);
+}
+.card.form::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, var(--teal), var(--blue), var(--sun));
+  opacity: 0.85;
+  pointer-events: none;
+}
+.card.form .form-head h3 {
+  line-height: 1.1;
+}
+
+/* ================================================================ banner */
+.sv-hero {
+  padding: 10px clamp(8px, 1.2vw, 16px) 0;
+}
+.sv-frame {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(380px, 38vw, 500px);
+  border-radius: clamp(20px, 2.4vw, 34px);
+  overflow: hidden;
+  background: var(--night);
+  color: #fff;
+}
+.sv-photo {
+  position: absolute !important;
+  inset: 0 0 0 auto;
+  width: 64%;
+  z-index: -2;
+}
+.sv-photo > img {
+  object-position: 50% 30%;
+}
+.sv-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, var(--night) 0%, var(--night) 36%, rgba(28, 38, 54, 0.8) 46%, rgba(28, 38, 54, 0.2) 66%, rgba(28, 38, 54, 0) 82%),
+    linear-gradient(0deg, rgba(28, 38, 54, 0.6) 0%, rgba(28, 38, 54, 0) 40%);
+}
+.sv-inner {
+  width: 100%;
+  max-width: 760px;
+  padding: clamp(24px, 4vw, 56px) clamp(20px, 5vw, 80px);
+}
+.sv-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: clamp(28px, 4vw, 56px);
+  padding: 8px 14px 8px 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-size: 14px;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+.sv-back:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.sv-back svg {
+  transition: transform 0.3s var(--ease);
+}
+.sv-back:hover svg {
+  transform: translateX(-3px);
+}
+.sv-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.sv-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 99px;
+  background: rgba(91, 227, 160, 0.16);
+  color: #c8f5dd;
+  font: 500 12.5px/1 var(--mono);
+  letter-spacing: 0.02em;
+}
+.sv-chip.is-warn {
+  background: rgba(251, 208, 59, 0.2);
+  color: var(--sun);
+}
+.sv-chip.is-closed {
+  background: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.8);
+}
+.sv-hero .title {
+  color: #fff;
+  margin-bottom: 10px;
+}
+.sv-for {
+  margin: 0;
+  font-size: clamp(16px, 1.4vw, 19px);
+  color: rgba(255, 255, 255, 0.82);
+}
+.sv-pay {
+  position: absolute;
+  right: clamp(20px, 3vw, 44px);
+  bottom: clamp(20px, 3vw, 44px);
+}
+.sv-pay > div {
+  display: grid;
+  gap: 2px;
+  min-width: 210px;
+  padding: 18px 22px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--ink);
+  box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.7);
+}
+.sv-pay small {
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.sv-pay strong {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(40px, 4vw, 54px);
+  line-height: 1.05;
+  color: var(--deep);
+}
+.sv-pay span {
+  font-size: 13px;
+  color: var(--mute);
+}
+
+/* ================================================================ body */
+.sv-body {
+  padding-top: clamp(32px, 4vw, 56px);
+}
+.sv-body .study-main {
+  display: grid;
+  gap: clamp(28px, 3.4vw, 44px);
+}
+.sv-body .study-main > * {
+  margin: 0;
+}
+
+/* fact tiles: auto-fit, so a missing value never leaves an empty cell */
+.sv-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+.sv-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.sv-fact-ico {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  background: var(--aqua-soft);
+  color: var(--teal);
+}
+.sv-fact:nth-child(3n + 2) .sv-fact-ico {
+  background: var(--blue-soft);
+  color: var(--deep);
+}
+.sv-fact:nth-child(3n) .sv-fact-ico {
+  background: var(--soft);
+  color: var(--ink);
+}
+.sv-fact small {
+  font: 500 11px/1.2 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.sv-fact b {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.sv-fact.is-pay {
+  background: var(--night);
+  box-shadow: none;
+}
+.sv-fact.is-pay .sv-fact-ico {
+  background: rgba(251, 208, 59, 0.18);
+  color: var(--sun);
+}
+.sv-fact.is-pay small {
+  color: rgba(255, 255, 255, 0.6);
+}
+.sv-fact.is-pay b {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.05;
+  color: #fff;
+}
+
+/* extra benefits */
+.sv-perk {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: linear-gradient(120deg, var(--sun-soft), #fff8de);
+  box-shadow: 0 0 0 1px rgba(251, 208, 59, 0.45);
+}
+.sv-perk-ico {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: var(--sun);
+  color: var(--night);
+}
+.sv-perk b {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--ink);
+}
+.sv-perk p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--mute);
+}
+
+/* section blocks */
+.sv-block h2 {
+  margin: 0 0 6px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(30px, 3vw, 38px);
+  line-height: 1.1;
+  color: var(--ink);
+}
+.sv-sub {
+  margin: 0 0 18px;
+  max-width: 60ch;
+  font-size: 15.5px;
+  color: var(--mute);
+}
+
+/* who can join */
+.sv-crit {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.sv-crit li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--line);
+  font-size: 16.5px;
+  color: var(--ink);
+}
+.sv-crit svg {
+  flex: none;
+  color: var(--teal);
+}
+
+/* screening dates as small calendar tiles */
+.sv-dates {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+  gap: 10px;
+}
+.sv-dates li {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 10px 6px 12px;
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--line);
+  text-align: center;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s;
+}
+.sv-dates li:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px rgba(31, 143, 157, 0.4), 0 12px 24px -16px rgba(28, 38, 54, 0.5);
+}
+.sv-dates small {
+  font: 500 10.5px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.sv-dates b {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--ink);
+}
+.sv-dates span {
+  font-size: 12.5px;
+  color: var(--faint);
+}
+.sv-dates li.is-text {
+  grid-column: span 2;
+  align-content: center;
+  font-size: 14px;
+  color: var(--ink);
+}
+.sv-call {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--sun-soft);
+}
+.sv-call-ico {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--sun);
+  color: var(--night);
+}
+.sv-call p {
+  flex: 1;
+  min-width: 200px;
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+/* study visits timeline */
+.sv-visits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  counter-reset: none;
+}
+.sv-visits li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.sv-visits em {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--aqua-soft);
+  color: var(--teal);
+  font: 600 13px/1 var(--mono);
+  font-style: normal;
+}
+.sv-visits small {
+  display: block;
+  font-size: 12.5px;
+  color: var(--faint);
+}
+.sv-visits b {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* clinic card with photo */
+.sv-loc {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--line), 0 30px 60px -40px rgba(28, 38, 54, 0.5);
+}
+.sv-loc-photo {
+  position: relative;
+  min-height: 220px;
+}
+.sv-loc-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sv-loc-tag {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 99px;
+  background: rgba(28, 38, 54, 0.66);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+}
+.sv-loc .card.contact {
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+/* ================================================================ smaller screens */
+@media (max-width: 900px) {
+  .sv-frame {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sv-photo {
+    position: relative !important;
+    inset: auto;
+    width: 100%;
+    height: clamp(220px, 56vw, 360px);
+  }
+  .sv-shade {
+    --ph: clamp(220px, 56vw, 360px);
+    background: linear-gradient(180deg, rgba(28, 38, 54, 0.2) 0px, rgba(28, 38, 54, 0) 80px, rgba(28, 38, 54, 0.85) calc(var(--ph) - 30px), var(--night) var(--ph));
+  }
+  .sv-inner {
+    margin-top: -48px;
+    padding-top: 0;
+  }
+  .sv-back {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    margin: 0;
+    background: rgba(28, 38, 54, 0.5);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+  .sv-pay {
+    position: static;
+    padding: 0 clamp(20px, 5vw, 80px) 24px;
+  }
+  .sv-pay > div {
+    min-width: 0;
+  }
+  .sv-loc {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* clinic card: email on its own row so the address never breaks mid-word */
+.sv-loc .contact-links {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.sv-loc .contact-links a[href^="mailto:"] {
+  grid-column: 1 / -1;
+  overflow-wrap: normal;
+}

@@ -1,0 +1,216 @@
+/* CMS sections (custom pages and extra sections on built-in pages) */
+.cs {
+  padding: clamp(56px, 8vw, 104px) 0;
+}
+.cs-white {
+  background: var(--card);
+}
+.cs-dark {
+  background: var(--night);
+  color: rgba(255, 255, 255, 0.78);
+}
+.cs-dark .lead,
+.cs-dark .rich,
+.cs-dark .step p,
+.cs-dark .stat-label,
+.cs-dark .sec-head > p,
+.cs-dark .video-copy p {
+  color: rgba(255, 255, 255, 0.72);
+}
+.cs-dark .rich h4,
+.cs-dark .step h3,
+.cs-dark .stat-num,
+.cs-dark .acc-q,
+.cs-dark .cs-card h3 {
+  color: #fff;
+}
+.cs-dark .steps,
+.cs-dark .step,
+.cs-dark .stats-grid,
+.cs-dark .stat,
+.cs-dark .acc,
+.cs-dark .acc-item {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.cs-dark .acc-q i {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+.cs-dark .acc-q i::before,
+.cs-dark .acc-q i::after {
+  background: #fff;
+}
+.cs-dark .btn-ghost {
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+}
+.cs-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(32px, 6vw, 80px);
+  align-items: center;
+}
+.cs-img {
+  position: relative;
+}
+.cs-img img {
+  width: 100%;
+  aspect-ratio: 4 / 3.4;
+  object-fit: cover;
+  border-radius: calc(var(--r) * 1.4);
+}
+.cs-narrow {
+  max-width: 820px;
+}
+.cs-rich {
+  font-size: 17px;
+}
+.cs-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 88px);
+  align-items: center;
+}
+.cs-split.is-right > .cs-img {
+  order: 2;
+}
+.cs-split.is-text {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+}
+.cs-head {
+  max-width: 720px;
+  margin-bottom: 36px;
+}
+.cs-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+.cs-card {
+  padding: 24px;
+  border-radius: var(--r);
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.cs-white .cs-card {
+  background: var(--bg);
+}
+.cs-dark .cs-card {
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+.cs-card-dot {
+  display: block;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  margin-bottom: 18px;
+  background: radial-gradient(circle at 35% 35%, var(--sun) 0 38%, transparent 40%), var(--aqua);
+}
+.cs-card h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.cs-card p {
+  margin: 0;
+  color: var(--mute);
+  font-size: 15px;
+}
+.cs-dark .cs-card p {
+  color: rgba(255, 255, 255, 0.7);
+}
+.cs-t-stats .stats,
+.cs-faq,
+.cs-t-video .video {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.cs-quote-wrap .quotes-in {
+  margin: 0;
+}
+.cs-vista .vista-frame {
+  height: clamp(260px, 42vw, 540px);
+}
+.cs-caption {
+  margin: 14px 0 0;
+  text-align: center;
+  color: var(--mute);
+  font-size: 14px;
+}
+.cs-cta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  flex-wrap: wrap;
+  padding: clamp(32px, 6vw, 72px);
+  border-radius: clamp(20px, 3vw, 32px);
+  background: var(--night) radial-gradient(500px 260px at 90% 0%, rgba(83, 151, 181, 0.4), transparent 70%);
+  color: rgba(255, 255, 255, 0.78);
+}
+.cs-dark .cs-cta {
+  background-color: #253147;
+}
+.cs-cta p {
+  margin: 0;
+  max-width: 52ch;
+}
+.cs-signup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: clamp(32px, 6vw, 80px);
+  align-items: center;
+}
+.cs-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cpage .cs-list > div:first-child > .cs,
+.cpage .cs-list > .cs:first-child {
+  padding-top: clamp(32px, 6vw, 72px);
+}
+.preview-bar {
+  position: sticky;
+  top: 0;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  min-height: 44px;
+  padding: 8px 16px;
+  background: var(--sun);
+  color: var(--night);
+  font-size: 13.5px;
+}
+.preview-bar b {
+  font: 600 11px/1 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.preview-bar button {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 99px;
+  background: var(--night);
+  color: #fff;
+  font-size: 13px;
+}
+body:has(.preview-bar) .nav {
+  top: 44px;
+}
+@media (max-width: 900px) {
+  .cs-hero,
+  .cs-split,
+  .cs-split.is-text,
+  .cs-signup {
+    grid-template-columns: 1fr;
+  }
+  .cs-split.is-right > .cs-img {
+    order: 0;
+  }
+}

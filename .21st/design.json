@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "project": {
+    "name": "gonovum",
+    "productType": "clinical research volunteer recruitment website (healthcare, single clinic in Las Vegas)",
+    "stack": [
+      "react",
+      "vite",
+      "react-router",
+      "plain CSS (no Tailwind/shadcn)",
+      "node/express + sqlite CMS"
+    ]
+  },
+  "sources": {
+    "tokens": [
+      "src/site/site.css",
+      "src/site/pages-v2.css",
+      "src/site/sections.css"
+    ],
+    "components": [
+      "src/site/pages.jsx",
+      "src/site/ui.jsx",
+      "src/site/forms.jsx",
+      "src/site/sections.jsx",
+      "src/site/edit.jsx"
+    ],
+    "assets": [
+      "public/images",
+      "public/novum-logo.svg"
+    ],
+    "instructions": [
+      "README.md"
+    ]
+  },
+  "design": {
+    "colorMode": "light",
+    "colors": {
+      "ink": "#313f55",
+      "night": "#1c2636",
+      "blue": "#5397b5",
+      "deep": "#396887",
+      "teal": "#1f8f9d",
+      "aqua": "#a9d5d3",
+      "sun": "#fbd03b",
+      "bg": "#f5f6f3",
+      "card": "#ffffff"
+    },
+    "typography": {
+      "display": "Instrument Serif",
+      "body": "Inter",
+      "label": "JetBrains Mono (small uppercase kickers)"
+    },
+    "spacing": {
+      "gutter": "clamp(16px, 4vw, 40px)",
+      "section": "clamp(64px, 9vw, 120px)"
+    },
+    "radius": {
+      "card": "16px",
+      "button": "999px"
+    },
+    "shadows": {
+      "card": "0 0 0 1px rgba(49,63,85,.12), 0 30px 60px -36px rgba(28,38,54,.45)"
+    },
+    "motion": {
+      "reveal": "fade-up on scroll, respects prefers-reduced-motion"
+    },
+    "density": "comfortable"
+  },
+  "components": {
+    "installed": [],
+    "preferredPrimitives": [
+      "Title/Kicker/T (CMS-editable text)",
+      "ImageSlot (CMS image)",
+      "Accordion",
+      "StudyCard",
+      "SignupForm",
+      "NewsletterForm"
+    ],
+    "patterns": [
+      "serif display headlines",
+      "pill buttons",
+      "framed photo vistas",
+      "logo-circle decorations"
+    ]
+  },
+  "constraints": {
+    "must": [
+      "keep every text and image editable in the CMS (use T / Title / ImageSlot bindings)",
+      "keep the Novum logo palette and SVG logo",
+      "keep referral tracking on the sign-up forms",
+      "WCAG AA contrast, keyboard focus, reduced motion",
+      "plain CSS in the existing stylesheets; no Tailwind"
+    ],
+    "avoid": [
+      "dark-mode-only designs",
+      "neon or SaaS-tech aesthetics",
+      "stock photos of pills or syringes"
+    ]
+  },
+  "decisions": [
+    {
+      "date": "2026-12-09",
+      "decision": "Dec 2026 redesign: keep the Novum logo palette and serif/mono type; add a bento 'Why' grid (lead tile in sun yellow, gradient tile, photo tile), a vertical numbered step timeline, pastel testimonial cards, a two-photo About collage and photo banners on inner pages (PageHero). Styles live in src/site/theme-v3.css.",
+      "references": [
+        "https://21st.dev/@avanishverma4/components/bento-grid-01",
+        "https://21st.dev/@olewandowski1/components/how-it-works-2",
+        "https://21st.dev/@uvain/components/pastel-testimonial-section"
+      ],
+      "imagery": "Unsplash stock (free licence) in public/images/stock: clinicians with patients, screening, research lab, Las Vegas skyline. Avoid pills/syringes close-ups."
+    },
+    {
+      "date": "2026-12-09",
+      "decision": "Image-rich + motion pass: Framer Motion drives all .rv reveals (fade/rise/blur), scroll progress bar, parallax photos, floating badges; Lucide icons picked from the item text (src/site/icons.jsx); photo study cards; a step photo that follows the step at the middle of the screen (home + process page); photo + animated quote carousel for testimonials. Styles in src/site/motion.css. Testimonial photo is a clinic scene, never a face that could be read as the quoted volunteer.",
+      "references": [
+        "https://21st.dev/@felipemenezes098/components/scroll-01",
+        "https://21st.dev/@kedhareswer/components/checker-quilt-testimonials",
+        "https://21st.dev/@mohammadshehadeh/components/feature-08"
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "title": "Photo hero + separate volunteer registration band",
+      "summary": "Home hero is a full-bleed rounded night panel: photo on the right fading into the navy behind white serif text, glass pills, sun-yellow primary button, floating study card and live chip, bottom bar with volunteer avatars and a 'Register as a volunteer' jump. The sign-up form moved out of the hero into its own band: section heading above, a photo card with a glass 'What happens next' steps list and call pill on the left, the form card with a gradient top edge and a 'No cost · No commitment' badge on the right.",
+      "references": [
+        "https://21st.dev/@felipemenezes098/components/sign-in-6",
+        "https://21st.dev/@sajad/components/facts-hero"
+      ],
+      "files": [
+        "src/site/pages.jsx",
+        "src/site/hero.css"
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "decision": "Home hero: light editorial layout with 3-photo collage (option A of three previews)",
+      "notes": "Replaces the dark full-photo hero. Markup src/site/home-hero.jsx, styles src/site/home-hero.css. Phone: text and buttons first, collage with study card on its bottom edge, figures as a 3-column card. Copy follows the client content documents."
+    }
+  ],
+  "evidence": [
+    {
+      "fact": "project.stack:react",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:vite",
+      "source": "package.json"
+    },
+    {
+      "fact": "colors from the Novum logo",
+      "source": "public/novum-logo.svg"
+    }
+  ],
+  "generatedAt": "2026-12-09T13:54:46.237Z"
+}

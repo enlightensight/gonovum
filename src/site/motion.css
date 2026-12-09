@@ -1,0 +1,753 @@
+/* Image-rich + motion pass (Dec 2026): Framer Motion reveals, parallax photos, Lucide icons,
+   photo study cards, step photos that follow the scroll, photo testimonials. */
+
+/* Framer Motion now drives the reveal; CSS keeps only the hover transitions. */
+.rv:not(.title-line) {
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), background-color 0.3s;
+}
+
+/* ---------- scroll progress bar */
+.scroll-progress {
+  position: fixed;
+  z-index: 60;
+  inset: 0 0 auto 0;
+  height: 3px;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--teal), var(--blue), var(--sun));
+  pointer-events: none;
+}
+
+/* ---------- parallax photo frame */
+.plx {
+  position: relative;
+  overflow: hidden;
+}
+.plx > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+/* ---------- hero */
+.hero-ticks {
+  gap: 10px;
+  font-size: 14.5px;
+}
+.hero-ticks li {
+  gap: 9px;
+  padding: 6px 14px 6px 6px;
+  border-radius: 99px;
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--line);
+  color: var(--ink);
+}
+.tick-ico {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--aqua-soft);
+  color: var(--teal);
+}
+.hero-ticks li:nth-child(2) .tick-ico {
+  background: var(--sun-soft);
+  color: #7a5c00;
+}
+.hero-ticks li:nth-child(3) .tick-ico {
+  background: var(--blue-soft);
+  color: var(--deep);
+}
+.hero-people {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 26px;
+}
+.hero-people p {
+  margin: 0;
+  max-width: 32ch;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--mute);
+}
+.avatar-stack {
+  display: flex;
+  flex: none;
+}
+.avatar-stack > * {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 3px solid var(--bg);
+  margin-left: -12px;
+  object-fit: cover;
+  box-shadow: 0 6px 14px -8px rgba(28, 38, 54, 0.5);
+}
+.avatar-stack > :first-child {
+  margin-left: 0;
+}
+.avatar-more {
+  display: grid;
+  place-items: center;
+  background: var(--sun);
+  color: var(--night);
+}
+.hero-form {
+  position: relative;
+}
+.hero-form .form {
+  position: relative;
+  z-index: 1;
+}
+.hero-rings {
+  position: absolute;
+  inset: -10% -14% auto auto;
+  width: 78%;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+.hero-rings i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px dashed rgba(31, 143, 157, 0.28);
+}
+.hero-rings i + i {
+  inset: 18%;
+  border: 0;
+  background: radial-gradient(circle at 30% 30%, var(--aqua), transparent 70%);
+  opacity: 0.45;
+}
+.hero-chip {
+  position: absolute;
+  z-index: 2;
+  right: 28px;
+  top: -20px;
+}
+.hero-chip a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border-radius: 99px;
+  background: var(--night);
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 18px 36px -18px rgba(28, 38, 54, 0.8);
+}
+
+/* ---------- bento: icons + watermark */
+.why-ico svg {
+  display: block;
+}
+.why-ico {
+  width: 46px;
+  height: 46px;
+}
+.bento-tile.is-lead .why-ico {
+  width: 56px;
+  height: 56px;
+}
+.bento-mark {
+  position: absolute;
+  z-index: -1;
+  right: -14px;
+  bottom: -18px;
+  width: 120px;
+  height: 120px;
+  color: var(--ink);
+  opacity: 0.06;
+  transition: transform 0.6s var(--ease), opacity 0.4s;
+}
+.bento-tile:hover .bento-mark {
+  transform: rotate(-10deg) scale(1.08);
+  opacity: 0.1;
+}
+.bento-tile.is-lead .bento-mark {
+  width: 220px;
+  height: 220px;
+  right: -20px;
+  bottom: -30px;
+  color: var(--night);
+  opacity: 0.09;
+}
+.bento-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: auto;
+  height: auto;
+}
+.bento-tile.has-photo:hover .bento-photo {
+  transform: none;
+}
+.bento-tile.has-photo:hover .bento-photo img {
+  filter: saturate(1.1);
+}
+.bento-tile:nth-child(6).has-photo::before {
+  background: linear-gradient(180deg, rgba(57, 104, 135, 0.15) 10%, rgba(31, 143, 157, 0.88) 100%);
+}
+
+/* ---------- stats: icon */
+.stat-ico {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: var(--aqua-soft);
+  color: var(--teal);
+}
+.stat:nth-child(2) .stat-ico {
+  background: var(--sun-soft);
+  color: #7a5c00;
+}
+.stat:nth-child(3) .stat-ico {
+  background: var(--blue-soft);
+  color: var(--deep);
+}
+
+/* ---------- study cards with photo */
+.study {
+  padding: 0;
+  overflow: hidden;
+  background: var(--card);
+}
+.study-cover {
+  position: relative;
+  height: 190px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.study-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease);
+}
+.study:hover .study-cover img {
+  transform: scale(1.07);
+}
+.study-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(28, 38, 54, 0) 35%, rgba(28, 38, 54, 0.78) 100%);
+}
+.study-cover .study-top {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+}
+.study-cover .chip {
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+}
+.study-cover .chip.is-warn {
+  background: var(--sun);
+  color: var(--night);
+}
+.chip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.chip.is-now .chip-dot {
+  background: #1fb07a;
+  box-shadow: 0 0 0 3px rgba(31, 176, 122, 0.25);
+}
+.study-cover .study-pay {
+  position: absolute;
+  z-index: 1;
+  left: 18px;
+  bottom: 12px;
+  margin: 0;
+  font-size: 50px;
+  color: #fff;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.25);
+}
+.study-pay small {
+  display: block;
+  margin-bottom: 4px;
+  font: 500 10.5px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: none;
+}
+.study-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 20px 22px 22px;
+}
+.study-when {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 16px;
+}
+.study-crit li {
+  display: flex;
+  gap: 9px;
+  padding-left: 0;
+  margin-bottom: 6px;
+}
+.study-crit li::before {
+  display: none;
+}
+.crit-ico {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: var(--aqua-soft);
+  color: var(--teal);
+}
+.crit-ico svg {
+  width: 12px;
+  height: 12px;
+}
+.study-note {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: var(--sun-soft);
+}
+.study-note svg {
+  flex: none;
+  margin-top: 1px;
+  color: #a07800;
+}
+.study-meta dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.study-go {
+  align-self: flex-start;
+  padding: 10px 16px;
+  border-radius: 99px;
+  background: var(--soft);
+  transition: background-color 0.3s, color 0.3s;
+}
+.study:hover .study-go {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* ---------- steps: icon markers + active state */
+.step-n {
+  transition: background-color 0.4s, color 0.4s, box-shadow 0.4s, transform 0.4s var(--ease);
+}
+.step:first-of-type .step-n {
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--line), 0 6px 16px -10px rgba(28, 38, 54, 0.5);
+  color: var(--ink);
+}
+.step.is-active .step-n {
+  background: var(--sun);
+  color: var(--night);
+  box-shadow: 0 0 0 6px rgba(251, 208, 59, 0.25);
+  transform: scale(1.06);
+}
+.steps:not(.is-big) .step-label {
+  display: block;
+}
+.steps:not(.is-big) .step h3 {
+  margin-top: 2px;
+}
+.steps.is-big .step-body {
+  transition: box-shadow 0.4s var(--ease), transform 0.4s var(--ease);
+}
+.steps.is-big .step.is-active .step-body {
+  box-shadow: 0 0 0 1px rgba(31, 143, 157, 0.35), 0 24px 48px -30px rgba(28, 38, 54, 0.45);
+}
+.step-thumb {
+  display: none;
+}
+.step-photo-edit {
+  position: relative;
+  width: 180px;
+  min-height: 110px;
+  margin-top: 12px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--soft);
+}
+.step-photo-edit img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+/* photo that follows the active step */
+.step-media {
+  position: relative;
+  aspect-ratio: 4 / 4.6;
+  border-radius: calc(var(--r) * 1.5);
+  overflow: hidden;
+  background: var(--soft);
+  isolation: isolate;
+}
+.step-media > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.step-media::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(28, 38, 54, 0), rgba(28, 38, 54, 0.6));
+  pointer-events: none;
+}
+.step-media-tag {
+  position: absolute;
+  z-index: 2;
+  left: 16px;
+  right: 16px;
+  bottom: 30px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 16px 32px -20px rgba(28, 38, 54, 0.6);
+}
+.step-media-tag small {
+  display: block;
+  font: 500 10.5px/1.3 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.step-media-tag b {
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.step-media-ico {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--sun);
+  color: var(--night);
+}
+.step-media-bar {
+  position: absolute;
+  z-index: 2;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  display: flex;
+  gap: 6px;
+}
+.step-media-bar i {
+  flex: 1;
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.35);
+  transition: background-color 0.5s;
+}
+.step-media-bar i.is-on {
+  background: var(--sun);
+}
+.expect-media .step-media > img {
+  aspect-ratio: auto;
+}
+
+/* process page: steps + sticky photo */
+.process {
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+.process-media {
+  position: sticky;
+  top: 110px;
+}
+@media (max-width: 900px) {
+  .process {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .process-media {
+    display: none;
+  }
+  .step-thumb {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 14px;
+  }
+}
+
+/* ---------- testimonials: photo + carousel */
+.quotes-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 6vw, 88px);
+  align-items: center;
+}
+.quotes-media {
+  position: relative;
+}
+.quotes-photo {
+  border-radius: calc(var(--r) * 1.6);
+  aspect-ratio: 4 / 4.7;
+}
+.quotes-photo > img {
+  position: absolute;
+  inset: 0;
+}
+.quotes-media::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 40%;
+  aspect-ratio: 1;
+  left: -8%;
+  top: -6%;
+  border-radius: 50%;
+  background: var(--sun);
+  opacity: 0.8;
+}
+.quotes-badge,
+.page-hero-badge {
+  position: absolute;
+  z-index: 3;
+}
+.quotes-badge {
+  right: -22px;
+  bottom: 40px;
+}
+.quotes-badge > div,
+.page-hero-badge > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px 10px 10px;
+  border-radius: 99px;
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--line), 0 20px 40px -22px rgba(28, 38, 54, 0.6);
+  font-size: 14px;
+  color: var(--mute);
+}
+.quotes-badge b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.badge-ico {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--sun);
+  color: var(--night);
+}
+.quotes-side .quotes-head,
+.quotes-side .lead {
+  margin-bottom: 0;
+}
+.quote-stage {
+  position: relative;
+  margin-top: 30px;
+}
+.quote-ico {
+  position: absolute;
+  z-index: 1;
+  top: -20px;
+  left: 22px;
+  color: var(--teal);
+  background: var(--card);
+  border-radius: 50%;
+  padding: 8px;
+  width: 52px;
+  height: 52px;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.quote-window {
+  min-height: 230px;
+}
+.quote-card {
+  margin: 0;
+  padding: 42px 30px 26px;
+  border-radius: calc(var(--r) * 1.3);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.quote-card.t0 {
+  background: var(--sun-soft);
+}
+.quote-card.t1 {
+  background: var(--aqua-soft);
+}
+.quote-card.t2 {
+  background: var(--blue-soft);
+}
+.quote-card blockquote {
+  margin: 0;
+}
+.quote-card p {
+  margin: 0;
+  font: 400 clamp(24px, 2.4vw, 31px) / 1.25 var(--serif);
+  color: var(--night);
+}
+.quote-card figcaption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+}
+.quote-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+}
+.quote-arrow {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--line);
+  transition: background-color 0.3s, color 0.3s;
+}
+.quote-arrow:hover {
+  background: var(--ink);
+  color: #fff;
+}
+.quote-dots {
+  display: flex;
+  gap: 6px;
+}
+.quote-dots button {
+  position: relative;
+  width: 26px;
+  height: 6px;
+  padding: 0;
+  border-radius: 6px;
+  background: var(--line);
+  overflow: hidden;
+  transition: width 0.4s var(--ease);
+}
+.quote-dots button.is-on {
+  width: 54px;
+  background: rgba(31, 143, 157, 0.25);
+}
+.quote-dots i {
+  position: absolute;
+  inset: 0;
+  background: var(--teal);
+  transform-origin: 0 50%;
+}
+.quotes-side .tcards {
+  margin-top: 24px;
+}
+@media (max-width: 900px) {
+  .quotes-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .quotes-photo {
+    aspect-ratio: 16 / 11;
+  }
+  .quotes-badge {
+    right: 12px;
+    bottom: -18px;
+  }
+}
+
+/* ---------- page banners: parallax + badge */
+.page-hero-photo {
+  aspect-ratio: 5 / 3.9;
+}
+.page-hero-photo > img {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+}
+.page-hero-badge {
+  left: -26px;
+  top: 28px;
+}
+.page-hero-badge > div {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* ---------- about: parallax frame keeps the rounded corners */
+.about-main .plx {
+  border-radius: calc(var(--r) * 1.4);
+  aspect-ratio: 4 / 4.4;
+}
+.about-main .plx > img {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+
+/* ---------- buttons: arrow nudge */
+.btn svg {
+  transition: transform 0.3s var(--ease);
+}
+.btn:hover svg {
+  transform: translateX(3px);
+}
+
+@media (max-width: 640px) {
+  .hero-chip {
+    right: 12px;
+  }
+  .page-hero-badge {
+    left: 12px;
+    top: 12px;
+  }
+  .hero-people {
+    align-items: flex-start;
+  }
+  .study-cover {
+    height: 170px;
+  }
+}
+
+/* decorations (rings, sliding quotes, parallax) never widen the page; clip keeps position: sticky working */
+#main,
+.foot {
+  overflow-x: clip;
+}
+@media (max-width: 640px) {
+  .hero-rings {
+    inset: -4% -6% auto auto;
+    width: 70%;
+  }
+}

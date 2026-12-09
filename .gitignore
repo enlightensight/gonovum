@@ -1,0 +1,23 @@
+# dependencies and build output
+node_modules/
+dist/
+
+# private runtime data: database (volunteer submissions, admin users), admin login, uploads
+data/
+uploads/*
+!uploads/.gitkeep
+
+# copy of the old gonovum.com site, kept only for reference (contains licensed images)
+scraped/
+
+# secrets and local settings
+.env
+.env.*
+*.key
+*.pem
+.claude/settings.local.json
+
+# logs and OS files
+*.log
+.DS_Store
+Thumbs.db

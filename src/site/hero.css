@@ -1,0 +1,778 @@
+/* Home hero as a full photo panel, with the volunteer sign-up form in its own band below (Dec 2026). */
+
+/* ================================================================ hero */
+.hx {
+  padding: 10px clamp(8px, 1.2vw, 16px) 0;
+}
+.hx-frame {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: min(860px, calc(100svh - 130px));
+  border-radius: clamp(20px, 2.4vw, 34px);
+  overflow: hidden;
+  background: var(--night);
+  color: #fff;
+}
+
+/* photo fills the right side and fades into the night colour behind the text */
+.hx-photo {
+  position: absolute !important;
+  inset: 0 0 0 auto;
+  width: 66%;
+  z-index: -2;
+}
+.hx-photo > img {
+  object-position: 42% 28%;
+}
+.hx-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--night) 0%, var(--night) 33%, rgba(28, 38, 54, 0.86) 42%, rgba(28, 38, 54, 0.35) 58%, rgba(28, 38, 54, 0) 74%),
+    linear-gradient(0deg, rgba(28, 38, 54, 0.92) 0%, rgba(28, 38, 54, 0) 30%),
+    linear-gradient(180deg, rgba(28, 38, 54, 0.45) 0%, rgba(28, 38, 54, 0) 22%);
+}
+/* content hugs the left edge of the photo panel (not the centred page width) */
+.hx-inner,
+.hx-bar {
+  padding-left: clamp(20px, 5vw, 80px);
+  padding-right: clamp(20px, 4vw, 56px);
+}
+.hx-inner {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding-top: clamp(44px, 5.5vw, 84px);
+  padding-bottom: clamp(24px, 3vw, 40px);
+}
+.hx-copy {
+  max-width: 640px;
+}
+.hx .title {
+  color: #fff;
+}
+.hx .lead {
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 54ch;
+}
+.hx .kicker.is-light {
+  color: var(--aqua);
+}
+
+/* buttons on the dark photo */
+.btn-glass {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.btn-glass:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.hx .btn-sun {
+  box-shadow: 0 14px 30px -14px rgba(251, 208, 59, 0.75);
+}
+
+/* points as glass pills */
+.hx .hero-ticks li {
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.hx .tick-ico {
+  background: rgba(169, 213, 211, 0.18);
+  color: var(--aqua);
+}
+.hx .hero-ticks li:nth-child(2) .tick-ico {
+  background: rgba(251, 208, 59, 0.18);
+  color: var(--sun);
+}
+.hx .hero-ticks li:nth-child(3) .tick-ico {
+  background: rgba(83, 151, 181, 0.25);
+  color: #bfe0ef;
+}
+
+/* floating study card and live chip over the photo */
+.hx-card {
+  position: absolute;
+  z-index: 2;
+  right: clamp(20px, 3vw, 44px);
+  bottom: clamp(96px, 9vw, 124px);
+  width: min(430px, 36%);
+}
+.hx-card > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px 14px 14px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.7);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.hx-card-ico {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--sun-soft);
+  color: #7a5c00;
+}
+.hx-card b {
+  display: block;
+  font-size: 14px;
+}
+.hx-card-text {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--mute);
+}
+.hx-card strong {
+  margin-left: auto;
+  padding-left: 6px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1;
+  color: var(--deep);
+}
+.hx-chip {
+  position: absolute;
+  z-index: 2;
+  top: clamp(18px, 2.4vw, 30px);
+  right: clamp(18px, 2.4vw, 30px);
+}
+.hx-chip a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 99px;
+  background: rgba(28, 38, 54, 0.5);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: #fff;
+  text-decoration: none;
+  font: 500 12.5px/1 var(--mono);
+  letter-spacing: 0.02em;
+}
+
+/* bottom bar: volunteer photos and the jump to the form */
+.hx-bar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  padding-top: 16px;
+  padding-bottom: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.hx-people {
+  display: flex;
+  align-items: center;
+  animation: rise 0.9s var(--ease) 0.5s both; /* on load: the bar sits at the fold, below the scroll-reveal line */
+  gap: 16px;
+}
+.hx-people p {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 14px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.72);
+}
+.hx .avatar-stack > * {
+  border-color: var(--night);
+}
+.hx-scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  padding: 6px 6px 6px 18px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+.hx-scroll:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+.hx-scroll i {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--sun);
+  color: var(--night);
+}
+
+/* ================================================================ registration band
+   Light band: heading + photo + three numbered steps on the left, the sign-up form on the right. */
+.reg {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(64px, 8vw, 112px) 0;
+  overflow: clip;
+}
+.reg-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.reg-bg i {
+  position: absolute;
+  border-radius: 50%;
+}
+.reg-bg i:first-child {
+  width: 44vw;
+  aspect-ratio: 1;
+  right: -12vw;
+  top: -10vw;
+  background: radial-gradient(circle, rgba(169, 213, 211, 0.45), transparent 65%);
+}
+.reg-bg i + i {
+  width: 34vw;
+  aspect-ratio: 1;
+  left: -12vw;
+  bottom: -14vw;
+  background: radial-gradient(circle, rgba(251, 208, 59, 0.16), transparent 65%);
+}
+.reg-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-areas:
+    "head  form"
+    "media form"
+    "steps form";
+  grid-template-rows: auto 1fr auto;
+  column-gap: clamp(28px, 4vw, 64px);
+  row-gap: 22px;
+  align-items: start;
+}
+.reg-head {
+  grid-area: head;
+}
+.reg-head .title {
+  margin-bottom: 12px;
+}
+.reg-head .lead {
+  margin: 0;
+  max-width: 52ch;
+}
+#signup {
+  scroll-margin-top: 110px;
+}
+
+/* photo with floating badge and phone pill */
+.reg-media {
+  grid-area: media;
+  position: relative;
+  align-self: stretch;
+  min-height: 260px;
+}
+.reg-photo {
+  position: absolute !important;
+  inset: 0;
+  border-radius: clamp(18px, 2vw, 26px);
+  background: var(--soft);
+  box-shadow: 0 30px 60px -40px rgba(28, 38, 54, 0.55);
+}
+.reg-photo > img {
+  object-position: 55% 28%;
+}
+.reg-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(28, 38, 54, 0) 55%, rgba(28, 38, 54, 0.55));
+  pointer-events: none;
+}
+.reg-badge {
+  position: absolute;
+  z-index: 2;
+  top: 16px;
+  left: 16px;
+}
+.reg-badge > div {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: 0 12px 28px -16px rgba(28, 38, 54, 0.7);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.reg-badge svg {
+  color: var(--teal);
+}
+.reg-call {
+  position: absolute;
+  z-index: 2;
+  left: 16px;
+  bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100% - 32px);
+  padding: 7px 18px 7px 7px;
+  border-radius: 99px;
+  background: rgba(28, 38, 54, 0.62);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  line-height: 1.3;
+  transition: background 0.3s;
+}
+.reg-call:hover {
+  background: rgba(28, 38, 54, 0.8);
+}
+.reg-call-ico {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--sun);
+  color: var(--night);
+}
+.reg-call-text {
+  color: rgba(255, 255, 255, 0.82);
+}
+.reg-call b {
+  display: block;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* the three next steps, joined by a dashed line */
+.reg-steps {
+  grid-area: steps;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  position: relative;
+}
+.reg-steps::before {
+  content: "";
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  top: 38px;
+  border-top: 2px dashed rgba(31, 143, 157, 0.3);
+}
+.reg-steps li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 16px 18px;
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.reg-steps li:hover {
+  box-shadow: 0 0 0 1px rgba(31, 143, 157, 0.35), 0 16px 34px -24px rgba(28, 38, 54, 0.5);
+}
+.reg-step-ico {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 10px;
+  border-radius: 13px;
+  background: var(--aqua-soft);
+  color: var(--teal);
+}
+.reg-steps li:nth-child(2) .reg-step-ico {
+  background: var(--sun-soft);
+  color: #7a5c00;
+}
+.reg-steps li:nth-child(3) .reg-step-ico {
+  background: var(--blue-soft);
+  color: var(--deep);
+}
+.reg-step-ico em {
+  position: absolute;
+  right: -6px;
+  top: -6px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--night);
+  color: #fff;
+  font: 600 10.5px/1 var(--mono);
+  font-style: normal;
+}
+.reg-steps b {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.reg-step-text {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--mute);
+}
+
+/* the form card */
+.reg-form {
+  grid-area: form;
+  position: relative;
+  align-self: stretch;
+  display: flex;
+}
+.reg-form .form {
+  flex: 1;
+  justify-content: center;
+}
+/* card look (radius, shadow, gradient strip) is shared by every form: see study.css */
+
+@media (max-width: 1100px) {
+  .reg-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .reg-steps::before {
+    display: none;
+  }
+  .reg-steps li {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: center;
+    padding: 12px 14px;
+  }
+  .reg-step-ico {
+    grid-row: span 2;
+    margin: 0;
+  }
+}
+@media (max-width: 900px) {
+  .reg-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "form" "media" "steps";
+    grid-template-rows: none;
+  }
+  .reg-media {
+    min-height: clamp(240px, 60vw, 380px);
+  }
+}
+
+/* ================================================================ smaller screens */
+@media (max-width: 1100px) {
+  .hx-card {
+    width: min(360px, 42%);
+  }
+  .hx-photo {
+    width: 72%;
+  }
+}
+@media (max-width: 900px) {
+  .hx-frame {
+    min-height: 0;
+  }
+  .hx-photo {
+    position: relative !important;
+    inset: auto;
+    width: 100%;
+    height: clamp(260px, 62vw, 420px);
+  }
+  .hx-shade {
+    --ph: clamp(260px, 62vw, 420px);
+    background: linear-gradient(
+      180deg,
+      rgba(28, 38, 54, 0.35) 0px,
+      rgba(28, 38, 54, 0) 70px,
+      rgba(28, 38, 54, 0) calc(var(--ph) * 0.42),
+      rgba(28, 38, 54, 0.88) calc(var(--ph) - 40px),
+      var(--night) var(--ph)
+    );
+  }
+  .hx-inner {
+    margin-top: -64px;
+    padding-top: 0;
+  }
+  .hx-card {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: auto;
+    margin: 0 var(--gutter) 22px;
+  }
+  .hx-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hx-people {
+    animation: none;
+  }
+}
+@media (max-width: 560px) {
+  .hx-chip a {
+    font-size: 11.5px;
+    padding: 8px 12px;
+  }
+  .hx-scroll {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .hx-card strong {
+    font-size: 26px;
+  }
+}
+
+/* ================================================================ header logo (Dec 2026)
+   Heavier logo file (public/novum-logo-bold.svg) shown a little larger so the wordmark reads clearly. */
+.nav-logo img {
+  height: 54px;
+}
+@media (max-width: 900px) {
+  .nav-logo img {
+    height: 43px;
+  }
+}
+@media (max-width: 360px) {
+  .nav-logo img {
+    height: 38px;
+  }
+}
+
+/* ================================================================ phone hero (Dec 2026)
+   Keeps the photo, headline and both buttons inside the first screen on a phone:
+   shorter photo, title over its fade, full-width buttons, compact study card, one-row volunteer bar. */
+@media (max-width: 600px) {
+  .hx {
+    padding: 6px 6px 0;
+  }
+  .hx-frame {
+    border-radius: 24px;
+  }
+  .hx-photo {
+    height: clamp(260px, 76vw, 340px);
+  }
+  .hx-photo > img {
+    object-position: 36% 22%;
+  }
+  .hx-shade {
+    --ph: clamp(260px, 76vw, 340px);
+    background: linear-gradient(
+      180deg,
+      rgba(28, 38, 54, 0.4) 0px,
+      rgba(28, 38, 54, 0) 64px,
+      rgba(28, 38, 54, 0) calc(var(--ph) * 0.4),
+      rgba(28, 38, 54, 0.9) calc(var(--ph) - 36px),
+      var(--night) var(--ph)
+    );
+  }
+  .hx-chip {
+    top: 14px;
+    right: auto;
+    left: 14px;
+  }
+  .hx-chip a {
+    padding: 7px 11px;
+    font-size: 11px;
+  }
+  .hx-inner {
+    margin-top: -84px;
+    padding: 0 20px 22px;
+  }
+  .hx .kicker.is-light {
+    align-items: flex-start;
+    gap: 9px;
+    margin-bottom: 12px;
+    font-size: 10.5px;
+    line-height: 1.5;
+    letter-spacing: 0.07em;
+  }
+  .hx .kicker.is-light::before {
+    flex: none;
+    margin-top: 4px;
+  }
+  .hx .title.is-xl {
+    font-size: clamp(38px, 11.4vw, 48px);
+    line-height: 1;
+    margin-bottom: 14px;
+  }
+  .hx .lead {
+    font-size: 15.5px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+  }
+  .hx .hero-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .hx .hero-actions .btn {
+    width: 100%;
+    height: 52px;
+    font-size: 15.5px;
+  }
+
+  /* study card: one tight row */
+  .hx-card {
+    margin: 0 20px 18px;
+  }
+  .hx-card > div {
+    gap: 12px;
+    padding: 12px 14px 12px 12px;
+    border-radius: 16px;
+  }
+  .hx-card-ico {
+    width: 40px;
+    height: 40px;
+  }
+  .hx-card b {
+    font-size: 13.5px;
+  }
+  .hx-card-text {
+    font-size: 12px;
+  }
+  .hx-card strong {
+    font-size: 27px;
+  }
+
+  /* volunteer bar: photos + line on the left, round arrow to the form on the right */
+  .hx-bar {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px 16px 20px;
+  }
+  .hx-people {
+    gap: 12px;
+    min-width: 0;
+  }
+  .hx .avatar-stack > * {
+    width: 36px;
+    height: 36px;
+    margin-left: -10px;
+    border-width: 2px;
+  }
+  .hx .avatar-stack > :first-child {
+    margin-left: 0;
+  }
+  .hx .avatar-stack > img:nth-child(n + 4) {
+    display: none;
+  }
+  .hx .avatar-more svg {
+    width: 15px;
+    height: 15px;
+  }
+  .hx-people p {
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+  .hx-scroll {
+    width: auto;
+    margin-left: auto;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .hx-scroll > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .hx-scroll i {
+    width: 46px;
+    height: 46px;
+    box-shadow: 0 10px 24px -10px rgba(251, 208, 59, 0.8);
+  }
+}
+
+/* tablet: card lines up with the text column, volunteer bar stays on one row */
+@media (min-width: 601px) and (max-width: 900px) {
+  .hx-card {
+    max-width: 520px;
+    margin: 0 clamp(20px, 5vw, 80px) 24px;
+  }
+  .hx-bar {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* small phones (iPhone SE / 320px): a little more room for the button, card and bar text */
+@media (max-width: 380px) {
+  .hx .hero-actions .btn {
+    padding: 0 14px;
+    font-size: 14.5px;
+  }
+  .hx-card-ico {
+    display: none;
+  }
+  .hx-card > div {
+    padding-left: 16px;
+  }
+  .hx .avatar-stack > img:nth-child(n + 3) {
+    display: none;
+  }
+  .hx-bar {
+    padding-left: 16px;
+    padding-right: 12px;
+  }
+}
+
+/* no focus box or tap flash around the logo; keyboard focus shows as a light fade instead */
+.nav-logo,
+.foot-brand a {
+  -webkit-tap-highlight-color: transparent;
+}
+.nav-logo:focus,
+.nav-logo:focus-visible,
+.foot-brand a:focus,
+.foot-brand a:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.nav-logo:focus-visible img {
+  opacity: 0.7;
+}
