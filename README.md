@@ -77,3 +77,17 @@ npm start
 - Email notifications on new submissions. The recipient addresses are saved in Settings, but nothing is sent yet.
 - A push of submissions into Novum's recruitment system or CRM.
 - Migration of the old WordPress form entries.
+
+## Static site on Netlify (no admin online)
+
+The public site can run with no server. Netlify builds it from `netlify.toml`.
+
+1. Edit content as usual in the local admin (`npm run dev`, then `/admin`).
+2. Run `npm run export`. This saves the published content, studies and used photos to `public/data`, `public/uploads` and `public/__forms.html`.
+3. Commit and push. Netlify rebuilds the site in about a minute.
+
+In the static site:
+- Forms (sign-up, eligibility survey, newsletter, Collaborate) go to **Netlify Forms**. See them in Netlify → Forms; set up email alerts under Forms → Form notifications.
+- The referral code is still sent with every form. Visit counts, referral reports and QR-code tracking need the Node server.
+- A study hides itself after its end date, as on the server.
+- `/admin` is not included.

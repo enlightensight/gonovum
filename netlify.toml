@@ -1,0 +1,16 @@
+# Static site on Netlify: no server, no admin panel.
+# Content comes from public/data (made by `npm run export` from the local admin), forms go to Netlify Forms.
+[build]
+  command = "npm run build:static"
+  publish = "dist"
+
+# Every page is handled by the app (real files such as /data/*.json and /__forms.html are served first).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

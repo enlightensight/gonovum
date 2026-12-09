@@ -12,6 +12,8 @@
     "dev:api": "node --watch --disable-warning=ExperimentalWarning server/index.js --dev",
     "dev:web": "vite",
     "build": "vite build",
+    "build:static": "vite build --mode static",
+    "export": "node --disable-warning=ExperimentalWarning scripts/export-static.mjs",
     "start": "node --disable-warning=ExperimentalWarning server/index.js",
     "seed": "node --disable-warning=ExperimentalWarning server/seed.js --force"
   },

@@ -1,3 +1,8 @@
+import { staticApi } from "./static-api.js"
+
+// `vite build --mode static` makes a site with no server: see src/lib/static-api.js.
+const STATIC = import.meta.env.MODE === "static"
+
 export class ApiError extends Error {
   constructor(message, status, body) {
     super(message)
@@ -7,6 +12,7 @@ export class ApiError extends Error {
 }
 
 export async function api(path, { method = "GET", body, raw } = {}) {
+  if (STATIC && path.startsWith("/api/public/")) return staticApi(path, { method, body })
   const res = await fetch(path, {
     method,
     credentials: "same-origin",

@@ -46,6 +46,8 @@ export function captureReferral({ param = "referral", days = 30 } = {}) {
   write("localStorage", KEY, JSON.stringify(entry))
   document.cookie = `${KEY}=${encodeURIComponent(code)}; Path=/; Max-Age=${days * 86400}; SameSite=Lax`
 
+  // The static build has no server to count visits; the code is still sent with each form.
+  if (import.meta.env.MODE !== "static")
   fetch("/api/public/track", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
