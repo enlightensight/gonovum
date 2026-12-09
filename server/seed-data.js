@@ -23,7 +23,7 @@ export const content = {
     facebook: "https://www.facebook.com/GoNovumLasVegas/",
     instagram: "https://www.instagram.com/novumPRS/",
     linkedin: "https://www.linkedin.com/company/novum-pharmaceutical-research-services/",
-    announcement: "Now enrolling in Las Vegas · Postmenopausal women 40–75",
+    announcement: "",
     announcementLink: "/location/las-vegas",
     footerText:
       "Novum Pharmaceutical Research Services is a full-service CRO conducting the clinical trials required before a drug goes to market.",
@@ -167,7 +167,7 @@ export const content = {
     formTitle: "Eligibility form",
     formText: "To determine if you may be eligible to participate in one of our clinical trials, complete our online screening survey.",
     videoTitle: "Curious how these studies are conducted?",
-    videoText: "",
+    videoText: "Watch this short video to learn about the stages of participating in a clinical trial.",
     videoUrl: "https://player.vimeo.com/video/703868930?dnt=1",
   },
 

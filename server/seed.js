@@ -1,8 +1,8 @@
 import { randomBytes } from "node:crypto"
 import { writeFileSync } from "node:fs"
-import { resolve } from "node:path"
+import { dirname, resolve } from "node:path"
 import { pathToFileURL } from "node:url"
-import { ROOT, all, get, getContent, run, setContent } from "./db.js"
+import { DB_PATH, all, get, getContent, run, setContent } from "./db.js"
 import { hashPassword } from "./auth.js"
 import { content, locations, studies } from "./seed-data.js"
 import { CONTENT_VERSION, MERGE_KEYS, contentV2, studyUpdates } from "./content-v2.js"
@@ -46,7 +46,7 @@ export function seed({ force = false } = {}) {
     const password = process.env.ADMIN_PASSWORD || randomBytes(9).toString("base64url")
     run("INSERT INTO users (email, name, pass_hash) VALUES (?, ?, ?)", email, "Administrator", hashPassword(password))
     if (!process.env.ADMIN_PASSWORD) {
-      const file = resolve(ROOT, "data", "ADMIN_LOGIN.txt")
+      const file = resolve(dirname(DB_PATH), "ADMIN_LOGIN.txt")
       writeFileSync(file, `GoNovum admin (local test)\nURL: /admin\nEmail: ${email}\nPassword: ${password}\n\nChange this password in Admin → Settings.\n`)
       console.log(`[seed] Admin user created. Login details written to ${file}`)
     }

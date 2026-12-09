@@ -4,6 +4,9 @@
   "version": "1.0.0",
   "type": "module",
   "description": "GoNovum volunteer recruitment site with CMS admin and referral tracking",
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "scripts": {
     "dev": "concurrently -k -n api,web -c blue,green \"npm:dev:api\" \"npm:dev:web\"",
     "dev:api": "node --watch --disable-warning=ExperimentalWarning server/index.js --dev",

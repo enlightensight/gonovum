@@ -16,7 +16,8 @@ const app = express()
 // In dev (`--dev`) the API always listens on API_PORT/4000 so it never collides with Vite's PORT.
 const DEV = process.argv.includes("--dev")
 const PORT = Number((DEV ? process.env.API_PORT : process.env.PORT || process.env.API_PORT) || 4000)
-const UPLOADS = resolve(ROOT, "uploads")
+// On a host, point UPLOADS_DIR at the persistent disk so uploaded photos survive redeploys.
+const UPLOADS = process.env.UPLOADS_DIR ? resolve(process.env.UPLOADS_DIR) : resolve(ROOT, "uploads")
 const DIST = resolve(ROOT, "dist")
 mkdirSync(UPLOADS, { recursive: true })
 
