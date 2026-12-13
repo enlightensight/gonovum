@@ -62,8 +62,7 @@ export function Home() {
               </Link>
             </div>
           </div>
-          <StudiesNote />
-          <StudyGrid studies={studies} limit={3} />
+          {/* The documents give this home section only heading, text and button; the study cards live on /studies. */}
         </div>
       </section>
 
