@@ -417,12 +417,18 @@
   }
 }
 
-/* Recruiting phone under the hero buttons (client: phone visible on the first screen). */
+/* Recruiting and toll-free phones under the hero buttons (client: phone visible on the first screen). */
+.hv-calls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 20px;
+}
 .hv-call {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-top: 18px;
   color: var(--mute);
   font-size: 15px;
   text-decoration: none;
@@ -445,10 +451,11 @@
   color: var(--ink);
   flex: none;
 }
+.hv-call-ico.is-alt {
+  background: color-mix(in srgb, var(--aqua) 45%, #fff);
+}
 @media (max-width: 600px) {
   .hv-call {
-    display: flex;
-    justify-content: center;
     font-size: 14.5px;
   }
 }

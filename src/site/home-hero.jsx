@@ -53,14 +53,26 @@ export function HomeHero({ hero }) {
                 </Link>
               </div>
               {clinic?.phone_recruit && (
-                <a className="hv-call" href={`tel:${clinic.phone_recruit.replace(/[^0-9+]/g, "")}`}>
-                  <span className="hv-call-ico" aria-hidden="true">
-                    <Phone size={17} strokeWidth={2.2} />
-                  </span>
-                  <span>
-                    Or call Volunteer Recruiting: <b>{clinic.phone_recruit}</b>
-                  </span>
-                </a>
+                <div className="hv-calls">
+                  <a className="hv-call" href={`tel:${clinic.phone_recruit.replace(/[^0-9+]/g, "")}`}>
+                    <span className="hv-call-ico" aria-hidden="true">
+                      <Phone size={17} strokeWidth={2.2} />
+                    </span>
+                    <span>
+                      Or call Volunteer Recruiting: <b>{clinic.phone_recruit}</b>
+                    </span>
+                  </a>
+                  {clinic.phone_tollfree && (
+                    <a className="hv-call" href={`tel:${clinic.phone_tollfree.replace(/[^0-9+]/g, "")}`}>
+                      <span className="hv-call-ico is-alt" aria-hidden="true">
+                        <Phone size={17} strokeWidth={2.2} />
+                      </span>
+                      <span>
+                        Toll Free: <b>{clinic.phone_tollfree}</b>
+                      </span>
+                    </a>
+                  )}
+                </div>
               )}
             </motion.div>
           </div>

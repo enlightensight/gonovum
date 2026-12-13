@@ -162,21 +162,6 @@ function Nav() {
           <span aria-hidden="true">→</span>
         </Link>
       )}
-      {clinic?.phone_recruit && (
-        <div className="topbar">
-          <a href={telHref(clinic.phone_recruit)} className="topbar-call">
-            {Icon.phone}
-            <span>
-              Volunteer Recruiting: <b>{clinic.phone_recruit}</b>
-            </span>
-          </a>
-          {clinic.phone_tollfree && (
-            <a href={telHref(clinic.phone_tollfree)} className="topbar-alt">
-              Toll Free: <b>{clinic.phone_tollfree}</b>
-            </a>
-          )}
-        </div>
-      )}
       <header className={`nav ${scrolled ? "is-scrolled" : ""}`}>
         <Link to="/" className="nav-logo" aria-label="GoNovum home">
           <img src="/novum-logo-bold.svg" alt="Novum Pharmaceutical Research Services" />
