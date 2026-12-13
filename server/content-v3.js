@@ -55,7 +55,7 @@ export const HERO_REG = {
   registerLabel: "Register as a volunteer",
   // The documents give this section only its heading and the form, so label, intro, badge and steps start empty.
   regKicker: "",
-  regTitle: "Want to Participate\nin a Study?",
+  regTitle: "", // the form card carries the heading ("Interested in Participating in a Study?")
   regText: "",
   regImage: "/images/stock/step-register.jpg",
   regBadge: "",
@@ -70,11 +70,12 @@ export const HOME_DOC_BLANK_KICKERS = ["home.why", "home.studies", "home.stats",
 export const HOME_DOC_TEXT = {
   "home.about": { kicker: "", title: "About Novum", subtitle: "Clinical Research Experience Since 1972" },
   "home.contact": { title: "Have More Questions About\nParticipating in Clinical Trial?" },
-  "home.cta": { studiesLabel: "View All Studies in Las Vegas" },
+  "home.hero": { regTitle: "" },
 }
 export function applyHomeDocAlignment(content) {
   for (const k of HOME_DOC_BLANK_KICKERS) if (content[k]) content[k].kicker = ""
   for (const [k, v] of Object.entries(HOME_DOC_TEXT)) content[k] = { ...(content[k] || {}), ...v }
+  if (content["home.cta"]) delete content["home.cta"].studiesLabel
   // Figures as in the document: "4.7M in the US", "5.7M in Canada" (no dollar sign).
   for (const it of content["home.stats"]?.items || []) it.prefix = ""
   return content

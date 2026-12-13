@@ -142,18 +142,19 @@
   color: var(--deep);
 }
 
-/* Link to the Studies page in the home page's Stay in the Loop band. */
-.foot-cta-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 18px;
-  font-weight: 600;
-  color: var(--night);
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 4px;
+/* Registration band without a heading (homepage document: the form card carries the heading). */
+.reg.no-head .reg-grid {
+  grid-template-areas:
+    "media form"
+    "steps form";
+  grid-template-rows: 1fr auto;
 }
-.foot-cta-link:hover {
-  text-decoration-thickness: 2.5px;
+.reg.no-head .reg-head {
+  display: none;
+}
+@media (max-width: 1100px) {
+  .reg.no-head .reg-grid {
+    grid-template-areas: "form" "media" "steps";
+    grid-template-rows: none;
+  }
 }

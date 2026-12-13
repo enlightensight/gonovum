@@ -46,8 +46,6 @@ export function Home() {
 
       <Register hero={hero} />
 
-      <WhySection />
-
       <section className="studies-sec" id="studies">
         <div className="wrap">
           <div className="sec-head">
@@ -85,11 +83,12 @@ export function Home() {
         </div>
       </section>
 
-      <Partners />
       {(tm.items?.length > 0 || ed) && <Testimonials data={tm} />}
-      {/* Order follows the client's content draft: testimonials, Stay in the Loop, FAQ, More questions. */}
-      <LoopBand showKicker={false} studiesLink />
+      {/* Order and content follow the Novum team's homepage document (GoNovum_Revised_Homepage_and_Las_Vegas_Studies.docx):
+          testimonials, Stay in the Loop, FAQ, the "Curious how these studies are conducted?" video, More questions. */}
+      <LoopBand showKicker={false} />
       <FaqPreview />
+      <VideoBand />
       <ContactBlock showKicker={false} />
     </div>
   )
@@ -99,8 +98,9 @@ export function Home() {
    content, or a page that loaded before the content update), so the section never renders blank. */
 // Label, intro, badge and steps are optional (empty by default): the documents give this section only
 // its heading and the form, and the steps already have their own section further down.
+// The homepage document gives this section only the form ("Interested in Participating in a Study?"), so
+// the heading above the photo is optional and empty by default.
 const REG_DEFAULTS = {
-  regTitle: "Want to Participate\nin a Study?",
   regImage: "/images/stock/step-register.jpg",
   regCallText: "Volunteer Recruiting:",
 }
@@ -113,7 +113,7 @@ function Register({ hero }) {
   const steps = hero.regSteps || []
   const phone = clinic?.phone_recruit
   return (
-    <section className="reg" id="register">
+    <section className={`reg ${hero.regTitle || hero.regKicker || hero.regText || ed ? "" : "no-head"}`} id="register">
       <div className="reg-bg" aria-hidden="true">
         <i />
         <i />
@@ -121,7 +121,7 @@ function Register({ hero }) {
       <div className="wrap reg-grid">
         <div className="reg-head">
           <Kicker k="home.hero" p="regKicker" />
-          {ed ? <Title k="home.hero" p="regTitle" /> : <Title text={pick("regTitle")} />}
+          {(hero.regTitle || ed) && <Title k="home.hero" p="regTitle" />}
           {(hero.regText || ed) && <T k="home.hero" p="regText" as="p" className="lead rv" multiline placeholder="Short intro (optional)" />}
         </div>
 
@@ -176,46 +176,6 @@ function Register({ hero }) {
           <SignupForm />
         </div>
       </div>
-    </section>
-  )
-}
-
-function WhySection() {
-  const { content } = useSite()
-  const ed = useEdit()
-  const items = content["home.why"]?.items || []
-  if (!items.length && !ed) return null
-  return (
-    <section className="why wrap">
-      <div className="why-head">
-        <Kicker k="home.why" p="kicker" />
-        <Title k="home.why" p="title" />
-      </div>
-      <div className="bento">
-        {items.map((it, i) => {
-          const I = iconFor(it.title)
-          return (
-            <div
-              className={`bento-tile rv ${i === 0 ? "is-lead" : ""} ${it.image ? "has-photo" : ""} ${itemClass(ed)}`}
-              style={{ "--d": `${(i % 4) * 90}ms` }}
-              key={i}
-            >
-              {it.image && <Parallax className="bento-photo" src={it.image} strength={28} />}
-              {!it.image && <I className="bento-mark" aria-hidden="true" strokeWidth={1.1} />}
-              <span className={`why-ico c${i % 4}`} aria-hidden="true">
-                <I size={i === 0 ? 24 : 20} strokeWidth={1.9} />
-              </span>
-              <div className="bento-copy">
-                <T k="home.why" p={["items", i, "title"]} as="h3" placeholder="Reason" />
-                {(it.text || ed) && <T k="home.why" p={["items", i, "text"]} as="p" multiline placeholder="Optional detail" />}
-              </div>
-              <ImageSlot k="home.why" p={["items", i, "image"]} label={it.image ? "Replace photo" : "Add photo"} />
-              <ItemTools k="home.why" p="items" i={i} n={items.length} noun="reason" />
-            </div>
-          )
-        })}
-      </div>
-      <AddItem k="home.why" p="items" item={{ title: "New reason", text: "" }} label="Add reason" />
     </section>
   )
 }
@@ -685,20 +645,30 @@ export function FaqPage() {
         />
         <AddItem k="home.faq" p="items" item={{ q: "New question?", a: "Answer." }} label="Add question" />
       </section>
-      {(fp.videoUrl || ed) && (
-        <section className="video wrap">
-          <div className="video-copy">
-            <Title k="faqPage" p="videoTitle" />
-            {(fp.videoText || ed) && <T k="faqPage" p="videoText" as="p" className="rv" multiline />}
-          </div>
-          <div className="video-frame rv">
-            {fp.videoUrl && <iframe src={fp.videoUrl} title={fp.videoTitle || "Video"} allow="fullscreen; picture-in-picture" loading="lazy" />}
-            <UrlSlot k="faqPage" p="videoUrl" label="Change video (Vimeo / YouTube embed link)" />
-          </div>
-        </section>
-      )}
+      <VideoBand />
       <ContactBlock />
     </div>
+  )
+}
+
+/** "Curious how these studies are conducted?" video. Shown on the home page (after the FAQ, as in the
+    homepage document) and on the FAQ page; both use the same video, edited under the FAQ page. */
+function VideoBand() {
+  const { content } = useSite()
+  const ed = useEdit()
+  const fp = content.faqPage || {}
+  if (!fp.videoUrl && !ed) return null
+  return (
+    <section className="video wrap">
+      <div className="video-copy">
+        <Title k="faqPage" p="videoTitle" />
+        {(fp.videoText || ed) && <T k="faqPage" p="videoText" as="p" className="rv" multiline />}
+      </div>
+      <div className="video-frame rv">
+        {fp.videoUrl && <iframe src={fp.videoUrl} title={fp.videoTitle || "Video"} allow="fullscreen; picture-in-picture" loading="lazy" />}
+        <UrlSlot k="faqPage" p="videoUrl" label="Change video (Vimeo / YouTube embed link)" />
+      </div>
+    </section>
   )
 }
 
@@ -794,7 +764,7 @@ export function CollaboratePage() {
 
 /** Yellow newsletter band. In the footer on every page except Home, where it sits between the
     testimonials and the FAQ as in the client's content draft. The Studies page has its own wording. */
-export function LoopBand({ onStudies = false, showKicker = true, studiesLink = false }) {
+export function LoopBand({ onStudies = false, showKicker = true }) {
   const k = onStudies ? "studiesPage" : "home.cta"
   return (
     <section className="foot-cta">
@@ -807,11 +777,6 @@ export function LoopBand({ onStudies = false, showKicker = true, studiesLink = f
           )}
           <Title k={k} p={onStudies ? "loopTitle" : "title"} className="is-light" shown />
           <T k={k} p={onStudies ? "loopText" : "text"} as="p" className="foot-cta-text" multiline />
-          {studiesLink && (
-            <Link to="/studies" className="foot-cta-link">
-              <T k="home.cta" p="studiesLabel" fallback="View All Studies in Las Vegas" /> <Arrow />
-            </Link>
-          )}
         </div>
         <NewsletterForm />
       </div>

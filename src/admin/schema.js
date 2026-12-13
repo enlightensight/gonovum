@@ -54,7 +54,7 @@ export const SECTIONS = [
       { name: "photo2", label: "Collage: top-right photo", type: "image" },
       { name: "photo3", label: "Collage: bottom-right photo", type: "image" },
       { name: "regKicker", label: "Sign-up band: small label", type: "text" },
-      { name: "regTitle", label: "Sign-up band: heading", type: "textarea", help: TITLE_HELP },
+      { name: "regTitle", label: "Sign-up band: heading above the photo (optional, empty by default)", type: "textarea", help: TITLE_HELP },
       { name: "regText", label: "Sign-up band: intro", type: "textarea" },
       { name: "regImage", label: "Sign-up band: photo", type: "image" },
       { name: "regBadge", label: "Sign-up band: badge on the photo", type: "text" },
@@ -186,7 +186,6 @@ export const SECTIONS = [
       { name: "kicker", label: "Small label", type: "text" },
       { name: "title", label: "Heading", type: "textarea", help: TITLE_HELP },
       { name: "text", label: "Paragraph", type: "textarea" },
-      { name: "studiesLabel", label: "Link to the Studies page (home page only)", type: "text" },
     ],
   },
   {
@@ -199,27 +198,6 @@ export const SECTIONS = [
       { name: "title", label: "Heading", type: "textarea", help: TITLE_HELP },
       { name: "text", label: "Paragraph", type: "textarea" },
       { name: "ctaLabel", label: "Button label", type: "text" },
-    ],
-  },
-  {
-    group: "Home page",
-    key: "home.why",
-    label: "Why choose Novum",
-    page: "/",
-    fields: [
-      { name: "kicker", label: "Small label", type: "text" },
-      { name: "title", label: "Heading", type: "textarea", help: TITLE_HELP },
-      {
-        name: "items",
-        label: "Reasons",
-        type: "list",
-        itemLabel: (it) => it.title,
-        fields: [
-          { name: "title", label: "Reason", type: "text" },
-          { name: "text", label: "Optional detail", type: "textarea" },
-          { name: "image", label: "Optional background photo (tile becomes a photo tile)", type: "image" },
-        ],
-      },
     ],
   },
   {
