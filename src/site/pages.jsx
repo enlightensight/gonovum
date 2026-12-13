@@ -88,7 +88,7 @@ export function Home() {
       <Partners />
       {(tm.items?.length > 0 || ed) && <Testimonials data={tm} />}
       {/* Order follows the client's content draft: testimonials, Stay in the Loop, FAQ, More questions. */}
-      <LoopBand showKicker={false} />
+      <LoopBand showKicker={false} studiesLink />
       <FaqPreview />
       <ContactBlock showKicker={false} />
     </div>
@@ -243,6 +243,7 @@ function AboutSection() {
         <div>
           <Kicker k="home.about" p="kicker" />
           <Title k="home.about" p="title" />
+          {(a.subtitle || ed) && <T k="home.about" p="subtitle" as="p" className="about-sub rv" placeholder="Line under the heading" />}
           <div className="rv">
             <RichT k="home.about" p="body" className="rich lead-rich" />
           </div>
@@ -268,7 +269,7 @@ function StatsSection() {
           {(stats.items || []).map((s, i) => (
             <div className={`stat rv ${itemClass(ed)}`} style={{ "--d": `${i * 80}ms` }} key={i}>
               {(() => {
-                const I = iconFor(`${s.label} ${s.prefix || ""}`)
+                const I = iconFor(`${s.label} ${s.prefix || ""} ${stats.footnote || ""}`)
                 return (
                   <span className="stat-ico" aria-hidden="true">
                     <I size={20} strokeWidth={1.9} />
@@ -793,7 +794,7 @@ export function CollaboratePage() {
 
 /** Yellow newsletter band. In the footer on every page except Home, where it sits between the
     testimonials and the FAQ as in the client's content draft. The Studies page has its own wording. */
-export function LoopBand({ onStudies = false, showKicker = true }) {
+export function LoopBand({ onStudies = false, showKicker = true, studiesLink = false }) {
   const k = onStudies ? "studiesPage" : "home.cta"
   return (
     <section className="foot-cta">
@@ -806,6 +807,11 @@ export function LoopBand({ onStudies = false, showKicker = true }) {
           )}
           <Title k={k} p={onStudies ? "loopTitle" : "title"} className="is-light" shown />
           <T k={k} p={onStudies ? "loopText" : "text"} as="p" className="foot-cta-text" multiline />
+          {studiesLink && (
+            <Link to="/studies" className="foot-cta-link">
+              <T k="home.cta" p="studiesLabel" fallback="View All Studies in Las Vegas" /> <Arrow />
+            </Link>
+          )}
         </div>
         <NewsletterForm />
       </div>

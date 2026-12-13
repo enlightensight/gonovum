@@ -239,7 +239,7 @@
   .hv-a-collage {
     order: 2;
     height: clamp(340px, 66vw, 520px);
-    margin-bottom: 34px; /* room for the study card that hangs off the bottom edge */
+    margin-bottom: 0;
   }
   .hv-a-stats {
     order: 3;
@@ -310,7 +310,7 @@
     grid-template-rows: 1fr 1fr;
     gap: 10px;
     height: clamp(300px, 88vw, 380px);
-    margin-bottom: 40px;
+    margin-bottom: 0;
   }
   .hv-a-main {
     border-radius: 22px;

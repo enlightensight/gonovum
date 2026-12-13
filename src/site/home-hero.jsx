@@ -1,11 +1,11 @@
 /* Home hero: light editorial layout with a photo collage (chosen Dec 2026 from three previews).
    Every text and photo here is editable in the visual editor and in Admin → Home page → Hero. */
 import { Link } from "react-router-dom"
-import { HeartHandshake, Phone, Pill, ShieldCheck } from "lucide-react"
+import { Phone } from "lucide-react"
 import { useSite } from "./context.js"
-import { ImageSlot, T, useEdit } from "./edit.jsx"
-import { Arrow, Kicker, Title } from "./ui.jsx"
-import { EASE, Float, motion } from "./motion.jsx"
+import { ImageSlot, T } from "./edit.jsx"
+import { Arrow, Title } from "./ui.jsx"
+import { EASE, motion } from "./motion.jsx"
 
 const K = "home.hero"
 const PHOTO_2 = "/images/stock/screening-bp.jpg"
@@ -26,11 +26,11 @@ function Photo({ p, src, label, className, delay, priority }) {
   )
 }
 
-export function HomeHero({ hero, studies }) {
-  const ed = useEdit()
+// Dec 2026: only the documents' content stays (headline, intro, two buttons) plus the recruiting
+// phone the client asked for and the photo collage. Label, figures, study card, badge, round photos
+// and reassurance line were removed.
+export function HomeHero({ hero }) {
   const clinic = useSite().locations?.[0]
-  const pics = (hero.avatars || []).filter((a) => a.image).slice(0, 4)
-  const open = studies?.length
   return (
     <section className="hv-a">
       <div className="hv-a-dots" aria-hidden="true">
@@ -41,7 +41,6 @@ export function HomeHero({ hero, studies }) {
       <div className="wrap hv-a-grid">
         <div className="hv-a-left">
           <div className="hv-a-copy">
-            <Kicker k={K} p="kicker" />
             <Title as="h1" k={K} p="title" className="is-xl" />
             <motion.div {...rise(0.25)}>
               <T k={K} p="subtitle" as="p" className="lead" multiline />
@@ -65,66 +64,13 @@ export function HomeHero({ hero, studies }) {
               )}
             </motion.div>
           </div>
-          <motion.ul className="hv-a-stats" {...rise(0.4)}>
-            <li>
-              <T k={K} p="stat1Value" as="b" fallback="1972" />
-              <T k={K} p="stat1Label" as="span" className="hv-a-stat-label" fallback="Clinical research since" />
-            </li>
-            <li>
-              <b>{open ?? "—"}</b>
-              <T k={K} p="stat2Label" as="span" className="hv-a-stat-label" fallback="Studies enrolling now" />
-            </li>
-            <li>
-              <T k={K} p="stat3Value" as="b" fallback="3,000+" />
-              <T k={K} p="stat3Label" as="span" className="hv-a-stat-label" fallback="Studies completed" />
-            </li>
-          </motion.ul>
         </div>
 
         <div className="hv-a-collage">
           <Photo className="hv-a-main" p="image" src={hero.image || "/images/stock/hero-consult.jpg"} label="Large photo" delay={0.1} priority />
           <Photo className="hv-a-side is-top" p="photo2" src={hero.photo2 || PHOTO_2} label="Top photo" delay={0.3} />
           <Photo className="hv-a-side is-bottom" p="photo3" src={hero.photo3 || PHOTO_3} label="Bottom photo" delay={0.45} />
-          {open > 0 && (
-            <Float className="hv-a-chip" delay={0.9}>
-              <Link to="/studies">
-                <span className="live" /> {open} {open === 1 ? "study" : "studies"} enrolling now
-              </Link>
-            </Float>
-          )}
-          <Float className="hv-a-ticket" delay={0.7}>
-            <div className="hv-ticket">
-              <span className="hv-ticket-ico" aria-hidden="true">
-                <Pill size={19} strokeWidth={2} />
-              </span>
-              <div>
-                <T k={K} p="floatTitle" as="b" />
-                <T k={K} p="floatText" as="span" className="hv-ticket-text" />
-              </div>
-              <T k={K} p="floatValue" as="strong" />
-            </div>
-          </Float>
         </div>
-      </div>
-
-      <div className="wrap hv-a-foot">
-        {(pics.length > 0 || ed) && (
-          <div className="hv-people">
-            <div className="avatar-stack" aria-hidden="true">
-              {pics.map((a, i) => (
-                <img key={i} src={a.image} alt="" />
-              ))}
-              <span className="avatar-more">
-                <HeartHandshake size={18} strokeWidth={2} />
-              </span>
-            </div>
-            <T k={K} p="avatarText" as="p" placeholder="Short line next to the photos" />
-          </div>
-        )}
-        <span className="hv-a-safe">
-          <ShieldCheck size={17} strokeWidth={2} aria-hidden="true" />
-          <T k={K} p="trustLine" fallback="Free health check during screening" />
-        </span>
       </div>
     </section>
   )

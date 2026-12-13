@@ -66,8 +66,17 @@ export const HERO_REG = {
 // Home page aligned with the client's documents (Dec 2026): no small labels above section headings
 // that only repeat the heading or are not in the documents.
 export const HOME_DOC_BLANK_KICKERS = ["home.why", "home.studies", "home.stats", "home.expect", "home.testimonials"]
+// Wording and emphasis exactly as in the documents.
+export const HOME_DOC_TEXT = {
+  "home.about": { kicker: "", title: "About Novum", subtitle: "Clinical Research Experience Since 1972" },
+  "home.contact": { title: "Have More Questions About\nParticipating in Clinical Trial?" },
+  "home.cta": { studiesLabel: "View All Studies in Las Vegas" },
+}
 export function applyHomeDocAlignment(content) {
   for (const k of HOME_DOC_BLANK_KICKERS) if (content[k]) content[k].kicker = ""
+  for (const [k, v] of Object.entries(HOME_DOC_TEXT)) content[k] = { ...(content[k] || {}), ...v }
+  // Figures as in the document: "4.7M in the US", "5.7M in Canada" (no dollar sign).
+  for (const it of content["home.stats"]?.items || []) it.prefix = ""
   return content
 }
 
