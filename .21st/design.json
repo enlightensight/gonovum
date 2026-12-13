@@ -134,6 +134,21 @@
       "date": "2026-12-09",
       "decision": "Home hero: light editorial layout with 3-photo collage (option A of three previews)",
       "notes": "Replaces the dark full-photo hero. Markup src/site/home-hero.jsx, styles src/site/home-hero.css. Phone: text and buttons first, collage with study card on its bottom edge, figures as a 3-column card. Copy follows the client content documents."
+    },
+    {
+      "date": "2026-12-13",
+      "decision": "Headings and big numbers use Plus Jakarta Sans (700, tight tracking) instead of the condensed Instrument Serif, at the client's request. Body stays Inter, labels JetBrains Mono. Sizes tuned in src/site/type.css.",
+      "why": "Client feedback: replace the condensed serif headings; a clean sans matches the Novum logo."
+    },
+    {
+      "date": "2026-12-13",
+      "decision": "Recruiting phone shown on every page in a dark contact bar above the header, and under the home hero buttons.",
+      "why": "Client asked for the contact number on the first screen."
+    },
+    {
+      "date": "2026-12-13",
+      "decision": "Home section order follows the client's content draft: hero, registration (heading + form only), Why Novum, current studies, About, Participation Matters, steps, testimonials, Stay in the Loop, FAQ, More questions. No small labels that repeat headings.",
+      "why": "Client asked the home page to follow the documents."
     }
   ],
   "evidence": [

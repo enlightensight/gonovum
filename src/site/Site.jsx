@@ -11,11 +11,11 @@ import "./motion.css"
 import "./hero.css"
 import "./study.css"
 import "./home-hero.css"
+import "./type.css"
 import { SiteCtx, useSite } from "./context.js"
 import { T, useEdit } from "./edit.jsx"
-import { Home, StudiesPage, ProcessPage, FaqPage, ContactPage, CollaboratePage, PackingList, Eligibility, ThankYou, StudyPage, NotFound } from "./pages.jsx"
-import { NewsletterForm } from "./forms.jsx"
-import { Icon, Title } from "./ui.jsx"
+import { LoopBand, Home, StudiesPage, ProcessPage, FaqPage, ContactPage, CollaboratePage, PackingList, Eligibility, ThankYou, StudyPage, NotFound } from "./pages.jsx"
+import { Icon } from "./ui.jsx"
 import { BuiltinExtras, CustomPage, PageMeta } from "./sections.jsx"
 
 export { useSite }
@@ -120,8 +120,11 @@ export function SiteBody() {
   )
 }
 
+const telHref = (p) => `tel:${String(p || "").replace(/[^0-9+]/g, "")}`
+
 function Nav() {
-  const { content } = useSite()
+  const { content, locations } = useSite()
+  const clinic = locations?.[0]
   const ed = useEdit()
   const site = content.site || {}
   const [scrolled, setScrolled] = useState(false)
@@ -158,6 +161,21 @@ function Nav() {
           <T k="site" p="announcement" placeholder="Announcement bar (leave empty to hide it)" />
           <span aria-hidden="true">→</span>
         </Link>
+      )}
+      {clinic?.phone_recruit && (
+        <div className="topbar">
+          <a href={telHref(clinic.phone_recruit)} className="topbar-call">
+            {Icon.phone}
+            <span>
+              Volunteer Recruiting: <b>{clinic.phone_recruit}</b>
+            </span>
+          </a>
+          {clinic.phone_tollfree && (
+            <a href={telHref(clinic.phone_tollfree)} className="topbar-alt">
+              Toll Free: <b>{clinic.phone_tollfree}</b>
+            </a>
+          )}
+        </div>
       )}
       <header className={`nav ${scrolled ? "is-scrolled" : ""}`}>
         <Link to="/" className="nav-logo" aria-label="GoNovum home">
@@ -198,6 +216,11 @@ function Nav() {
           <Link to="/#signup" className="btn btn-primary btn-block" onClick={() => setOpen(false)}>
             Sign up for a study
           </Link>
+          {clinic?.phone_recruit && (
+            <a href={telHref(clinic.phone_recruit)} className="btn btn-ghost btn-block sheet-call">
+              {Icon.phone} Volunteer Recruiting: {clinic.phone_recruit}
+            </a>
+          )}
         </div>
       )}
     </>
@@ -218,23 +241,10 @@ function Footer() {
   const site = content.site || {}
   const clinic = locations[0]
   const year = new Date().getFullYear()
-  // The Studies page has its own wording for the newsletter band.
-  const onStudies = pathname.endsWith("/studies")
-  const loopK = onStudies ? "studiesPage" : "home.cta"
+  // Home shows this band inside the page (before the FAQ); the Studies page has its own wording.
   return (
     <footer className="foot">
-      <section className="foot-cta">
-        <div className="wrap foot-cta-in">
-          <div>
-            <div className="kicker is-light">
-              <T k="home.cta" p="kicker" />
-            </div>
-            <Title k={loopK} p={onStudies ? "loopTitle" : "title"} className="is-light" shown />
-            <T k={loopK} p={onStudies ? "loopText" : "text"} as="p" className="foot-cta-text" multiline />
-          </div>
-          <NewsletterForm />
-        </div>
-      </section>
+      {pathname !== "/" && <LoopBand onStudies={pathname.endsWith("/studies")} />}
       <div className="foot-main">
         <FootArt />
         <div className="wrap">

@@ -15,7 +15,8 @@
   --teal: #1f8f9d;
   --aqua: #a9d5d3;
   --sun: #fbd03b;
-  --serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  /* Headings and big numbers. Was the condensed Instrument Serif until Dec 2026; the client asked for a clean sans. */
+  --serif: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);

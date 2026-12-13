@@ -88,34 +88,30 @@ export function Home() {
 
       <Partners />
       {(tm.items?.length > 0 || ed) && <Testimonials data={tm} />}
+      {/* Order follows the client's content draft: testimonials, Stay in the Loop, FAQ, More questions. */}
+      <LoopBand showKicker={false} />
       <FaqPreview />
-      <ContactBlock />
+      <ContactBlock showKicker={false} />
     </div>
   )
 }
 
 /* Built-in wording for the registration band, used whenever a field is empty (fresh install, older
    content, or a page that loaded before the content update), so the section never renders blank. */
+// Label, intro, badge and steps are optional (empty by default): the documents give this section only
+// its heading and the form, and the steps already have their own section further down.
 const REG_DEFAULTS = {
-  regKicker: "Volunteer registration",
   regTitle: "Want to Participate\nin a Study?",
-  regText: "Every study is different. Our team will explain the study requirements, procedures and schedule so you can make an informed decision about participating.",
   regImage: "/images/stock/step-register.jpg",
-  regBadge: "Free health check during screening",
   regCallText: "Volunteer Recruiting:",
-  regSteps: [
-    { title: "Register your interest", text: "Complete the online form or contact our recruitment team to discuss a study." },
-    { title: "Initial screening", text: "A recruiter may ask questions about your age, health, medical history and other study-specific criteria to assess whether you may be eligible." },
-    { title: "Attend a screening visit", text: "If you meet the initial criteria, you may be invited to the clinic for a screening visit." },
-  ],
 }
 
 /** Volunteer registration band under the hero: heading, photo and the three next steps on the left, form on the right. */
 function Register({ hero }) {
   const ed = useEdit()
   const clinic = useClinic()
-  const pick = (f) => (hero[f] ? hero[f] : REG_DEFAULTS[f])
-  const steps = hero.regSteps?.length ? hero.regSteps : ed ? [] : REG_DEFAULTS.regSteps
+  const pick = (f) => (hero[f] ? hero[f] : REG_DEFAULTS[f] || "")
+  const steps = hero.regSteps || []
   const phone = clinic?.phone_recruit
   return (
     <section className="reg" id="register">
@@ -125,19 +121,19 @@ function Register({ hero }) {
       </div>
       <div className="wrap reg-grid">
         <div className="reg-head">
-          {ed ? <Kicker k="home.hero" p="regKicker" /> : <Kicker>{pick("regKicker")}</Kicker>}
+          <Kicker k="home.hero" p="regKicker" />
           {ed ? <Title k="home.hero" p="regTitle" /> : <Title text={pick("regTitle")} />}
-          <T k="home.hero" p="regText" as="p" className="lead rv" multiline fallback={REG_DEFAULTS.regText} placeholder="Short intro" />
+          {(hero.regText || ed) && <T k="home.hero" p="regText" as="p" className="lead rv" multiline placeholder="Short intro (optional)" />}
         </div>
 
         <div className="reg-media rv">
           <Parallax className="reg-photo" src={pick("regImage")} strength={26}>
             <ImageSlot k="home.hero" p="regImage" label="Registration photo" />
           </Parallax>
-          {(pick("regBadge") || ed) && (
+          {(hero.regBadge || ed) && (
             <Float className="reg-badge" delay={0.4}>
               <ShieldCheck size={16} strokeWidth={2.2} aria-hidden="true" />
-              <T k="home.hero" p="regBadge" fallback={REG_DEFAULTS.regBadge} placeholder="Badge" />
+              <T k="home.hero" p="regBadge" placeholder="Badge (optional)" />
             </Float>
           )}
           {phone && (
@@ -153,6 +149,7 @@ function Register({ hero }) {
           )}
         </div>
 
+        {(steps.length > 0 || ed) && (
         <ol className="reg-steps">
           {steps.map((st, i) => {
             const I = stepIcon(st.title, i)
@@ -174,6 +171,7 @@ function Register({ hero }) {
             </li>
           )}
         </ol>
+        )}
 
         <div className="reg-form rv" style={{ "--d": "140ms" }}>
           <SignupForm />
@@ -498,7 +496,7 @@ function FaqPreview() {
 }
 
 /** "Have more questions?" band with the clinic's contact details. Used on several pages. */
-export function ContactBlock({ k = "home.contact", titleKey = "title", ctaKey = "ctaLabel", showCta = true }) {
+export function ContactBlock({ k = "home.contact", titleKey = "title", ctaKey = "ctaLabel", showCta = true, showKicker = true }) {
   const clinic = useClinic()
   const { content } = useSite()
   const site = content.site || {}
@@ -506,7 +504,7 @@ export function ContactBlock({ k = "home.contact", titleKey = "title", ctaKey = 
     <section className="contact-band">
       <div className="wrap contact-band-in">
         <div>
-          <Kicker k="home.contact" p="kicker" />
+          {showKicker && <Kicker k="home.contact" p="kicker" />}
           <Title k={k} p={titleKey} />
           <T k="home.contact" p="text" as="p" className="lead rv" multiline />
           {showCta && (
@@ -789,6 +787,30 @@ export function CollaboratePage() {
         <CollaborateForm />
       </section>
     </div>
+  )
+}
+
+/* ============================================================ Stay in the Loop */
+
+/** Yellow newsletter band. In the footer on every page except Home, where it sits between the
+    testimonials and the FAQ as in the client's content draft. The Studies page has its own wording. */
+export function LoopBand({ onStudies = false, showKicker = true }) {
+  const k = onStudies ? "studiesPage" : "home.cta"
+  return (
+    <section className="foot-cta">
+      <div className="wrap foot-cta-in">
+        <div>
+          {showKicker && (
+            <div className="kicker is-light">
+              <T k="home.cta" p="kicker" />
+            </div>
+          )}
+          <Title k={k} p={onStudies ? "loopTitle" : "title"} className="is-light" shown />
+          <T k={k} p={onStudies ? "loopText" : "text"} as="p" className="foot-cta-text" multiline />
+        </div>
+        <NewsletterForm />
+      </div>
+    </section>
   )
 }
 

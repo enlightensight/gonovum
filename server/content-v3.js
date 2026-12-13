@@ -53,17 +53,22 @@ export function applyContentV4(content) {
 // own "volunteer registration" band below it. Only fills fields that are still empty.
 export const HERO_REG = {
   registerLabel: "Register as a volunteer",
-  regKicker: "Volunteer registration",
+  // The documents give this section only its heading and the form, so label, intro, badge and steps start empty.
+  regKicker: "",
   regTitle: "Want to Participate\nin a Study?",
-  regText: "Every study is different. Our team will explain the study requirements, procedures and schedule so you can make an informed decision about participating.",
+  regText: "",
   regImage: "/images/stock/step-register.jpg",
-  regBadge: "Free health check during screening",
-  regSteps: [
-    { title: "Register your interest", text: "Complete the online form or contact our recruitment team to discuss a study." },
-    { title: "Initial screening", text: "A recruiter may ask questions about your age, health, medical history and other study-specific criteria to assess whether you may be eligible." },
-    { title: "Attend a screening visit", text: "If you meet the initial criteria, you may be invited to the clinic for a screening visit." },
-  ],
+  regBadge: "",
+  regSteps: [],
   regCallText: "Volunteer Recruiting:",
+}
+
+// Home page aligned with the client's documents (Dec 2026): no small labels above section headings
+// that only repeat the heading or are not in the documents.
+export const HOME_DOC_BLANK_KICKERS = ["home.why", "home.studies", "home.stats", "home.expect", "home.testimonials"]
+export function applyHomeDocAlignment(content) {
+  for (const k of HOME_DOC_BLANK_KICKERS) if (content[k]) content[k].kicker = ""
+  return content
 }
 
 export function applyContentV5(content) {

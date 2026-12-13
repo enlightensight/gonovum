@@ -1,7 +1,8 @@
 /* Home hero: light editorial layout with a photo collage (chosen Dec 2026 from three previews).
    Every text and photo here is editable in the visual editor and in Admin → Home page → Hero. */
 import { Link } from "react-router-dom"
-import { HeartHandshake, Pill, ShieldCheck } from "lucide-react"
+import { HeartHandshake, Phone, Pill, ShieldCheck } from "lucide-react"
+import { useSite } from "./context.js"
 import { ImageSlot, T, useEdit } from "./edit.jsx"
 import { Arrow, Kicker, Title } from "./ui.jsx"
 import { EASE, Float, motion } from "./motion.jsx"
@@ -27,6 +28,7 @@ function Photo({ p, src, label, className, delay, priority }) {
 
 export function HomeHero({ hero, studies }) {
   const ed = useEdit()
+  const clinic = useSite().locations?.[0]
   const pics = (hero.avatars || []).filter((a) => a.image).slice(0, 4)
   const open = studies?.length
   return (
@@ -51,6 +53,16 @@ export function HomeHero({ hero, studies }) {
                   <T k={K} p="secondaryLabel" />
                 </Link>
               </div>
+              {clinic?.phone_recruit && (
+                <a className="hv-call" href={`tel:${clinic.phone_recruit.replace(/[^0-9+]/g, "")}`}>
+                  <span className="hv-call-ico" aria-hidden="true">
+                    <Phone size={17} strokeWidth={2.2} />
+                  </span>
+                  <span>
+                    Or call Volunteer Recruiting: <b>{clinic.phone_recruit}</b>
+                  </span>
+                </a>
+              )}
             </motion.div>
           </div>
           <motion.ul className="hv-a-stats" {...rise(0.4)}>

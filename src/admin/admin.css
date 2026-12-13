@@ -1079,7 +1079,7 @@ form.panel .form-grid {
     margin-bottom: 14mm;
   }
   .print-poster h1 {
-    font-family: "Instrument Serif", Georgia, serif;
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
     font-weight: 400;
     font-size: 34pt;
     line-height: 1.1;

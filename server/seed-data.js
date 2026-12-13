@@ -2,7 +2,7 @@
 // Long text uses a small markdown subset: blank line = new paragraph, "- " = bullet, "### " = sub-heading, **bold**.
 
 import { applyContentV2, studyUpdates } from "./content-v2.js"
-import { applyContentV3, applyContentV4, applyContentV5 } from "./content-v3.js"
+import { applyContentV3, applyContentV4, applyContentV5, applyHomeDocAlignment } from "./content-v3.js"
 
 export const content = {
   settings: {
@@ -286,4 +286,5 @@ applyContentV2(content)
 applyContentV3(content)
 applyContentV4(content)
 applyContentV5(content)
+applyHomeDocAlignment(content)
 for (const s of studies) Object.assign(s, studyUpdates[s.slug] || {})
